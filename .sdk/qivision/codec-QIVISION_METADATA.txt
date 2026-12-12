@@ -1,0 +1,91 @@
+{
+  "scope": "optional native acquisition FILE decoders; source archives only; offline configure; delivery acceptance pending",
+  "dependencies": [
+    {
+      "name": "tiff-4.7.2",
+      "archive": "tiff-4.7.2.tar.gz",
+      "url": "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz",
+      "sha256": "672bd7d10aee4606171afb864f3570b83340f6a33e2c186dc0512f7145ffdf6a",
+      "license": "libtiff",
+      "source_modified": false
+    },
+    {
+      "name": "zlib-1.3.2",
+      "archive": "zlib-1.3.2.tar.gz",
+      "url": "https://zlib.net/zlib-1.3.2.tar.gz",
+      "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16",
+      "license": "Zlib",
+      "source_modified": false
+    },
+    {
+      "name": "libjpeg-turbo-3.1.3",
+      "archive": "libjpeg-turbo-3.1.3.tar.gz",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.1.3/libjpeg-turbo-3.1.3.tar.gz",
+      "sha256": "075920b826834ac4ddf97661cc73491047855859affd671d52079c6867c1c6c0",
+      "license": "IJG AND BSD-3-Clause AND Zlib",
+      "source_modified": false
+    },
+    {
+      "name": "openjpeg-2.5.4",
+      "archive": "openjpeg-v2.5.4.zip",
+      "url": "https://codeload.github.com/uclouvain/openjpeg/zip/refs/tags/v2.5.4",
+      "sha256": "1048d084b89ac1587e3b0dca00b863a757fed2bc1804c6355eb4bce9090356b7",
+      "license": "BSD-2-Clause",
+      "source_modified": true,
+      "modification": "Only fixed official upstream decoder security patch; exact pre/post hashes in openjpeg-2.5.4/security-patch.json"
+    },
+    {
+      "name": "openh264-2.6.0",
+      "archive": "openh264-2.6.0-qivision-decoder.zip",
+      "url": "https://codeload.github.com/cisco/openh264/zip/refs/tags/v2.6.0",
+      "official_archive_sha256": "b1ca643eadbbf16f74c86a66ab487f38691d8dbdda435683b149b2ce2c8077ec",
+      "sha256": "6c5a46d6605bb6b68cacc1d2defa53838589d6949660fe7b7f49ebc7d80c4c49",
+      "license": "BSD-2-Clause",
+      "source_modified": true,
+      "selection": "103 verified original decoder/common/notice files, no prebuilt binary or encoder; exact per-file hashes in source-contract.json",
+      "modification": "Measured constructor exception-safety guard only; immutable original archive and exact patch/pre-post identities retained in openh264-2.6.0-qivision-decoder/constructor-ownership-patch.json. Production creates the C++ decoder directly; original unused C factory failure remains negative evidence. Official 94085e614baa78b3ad63151dce313ab36f7a6443 GetInterBPred two-partition numerical correction only, with exact source hashes in bipartition-patch.json; upstream expected-hash changes excluded. Verified temporal-CAVLC reference-cache correction from still-open PR4045, independently checked against authored+FFmpeg truth; exact temporal-reference-cache-patch.json, no upstream test-hash updates. Verified B_SKIP strength dispatch condition from still-open PR4045; exact bskip-boundary-strength-patch.json. The separate 4x4 scratch-layout proposal is deliberately not applied: real PCM/B_Bi_4x4 samples and bounded lifetime proof validate current output."
+    },
+    {
+      "name": "svt-jpeg-xs-0.9.0",
+      "archive": "svt-jpeg-xs-0.9.0-qivision-decoder.zip",
+      "url": "https://codeload.github.com/OpenVisualCloud/SVT-JPEG-XS/zip/refs/tags/v0.9.0",
+      "official_archive_sha256": "1b57ab05956e30fb40aad73431a0b7dcd39edfeb4185d1874b153f84901c9ae4",
+      "sha256": "60770e156792e9e662dc271d834c8e449eed7ea552c6c1a1c34d29943001c879",
+      "license": "BSD-2-Clause-Patent; retain inherited per-file BSD2+AOM patent notices",
+      "source_modified": false,
+      "selection": "18 portable synchronous decoder leaves; source/notices exact hashes in source-contract.json"
+    },
+    {
+      "name": "jm19.0-qivision-native",
+      "archive": "jm19.0.zip",
+      "url": "https://iphome.hhi.de/suehring/tml/download/jm19.0.zip",
+      "sha256": "5a87ec1b112423748897fb771f249ac6b7cc8a50c3b56350275857346eed9e1f",
+      "license": "Complete ISO/IEC and ITU original notices; no patent grant",
+      "source_modified": true,
+      "selection": "65 official decoder/common C units;owned memory adapter;no encoder/CLI linked",
+      "modification": "Owned memory/session/resource/parser/EOF/cancellation adaptation and private symbol prefix;reconstruction mathematics retained",
+      "source_contract": "jm19.0-qivision-native/source-contract.json"
+    }
+  ],
+  "test_only_source_archives": [
+    {
+      "name": "svt-jpeg-xs-0.9.0-test-tools.zip",
+      "sha256": "09f370024babd95373cb2d505c22176ec4637fca2fef16bdec5166c4abbc4f14",
+      "purpose": "independent official encoder/decoder fixtures only; no SDK link or installation"
+    },
+    {
+      "name": "svt-jpeg-xs-0.9.0-testonly-cpuinfo.zip",
+      "sha256": "04bb52dedd6ea8d55505bf153c382f23d45c69adbdc4295d73182975b473222f",
+      "purpose": "test-only official get_cpu_flags dependency; not production linked"
+    }
+  ],
+  "test_only_sources": [
+    {
+      "path": "openh264-2.6.0-qivision-decoder/testonly-memory_align.cpp",
+      "origin": "immutable official OpenH2642.6.0 codec/common/src/memory_align.cpp",
+      "sha256": "1ae5c11642e08e0c166ccdf7da31eac0996c53bae52f452c191ad88cf0406cb3",
+      "license": "BSD-2-Clause; original complete source notice retained",
+      "scope": "independent focused test only; never linked into SDK"
+    }
+  ]
+}

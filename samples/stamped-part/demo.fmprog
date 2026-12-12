@@ -1,0 +1,139 @@
+{
+  "FormatVersion": 1,
+  "Id": "91ef2dd40a694cbf853c5412333825b7",
+  "Name": "冲压件 · 双孔与间距",
+  "ReferenceImagePath": "双孔与间距.fmp.assets\\reference-143ef099ce614e4b81717d6cec429253.png",
+  "Template": {
+    "Enabled": true,
+    "Roi": {
+      "X1": 25,
+      "Y1": 28,
+      "X2": 240,
+      "Y2": 105,
+      "CenterX": 0,
+      "CenterY": 0,
+      "Radius": 0,
+      "SearchWidth": 15
+    },
+    "ModelPath": "双孔与间距.fmp.assets\\location-143ef099ce614e4b81717d6cec429253.qgsm",
+    "ReferenceX": 132.4990541005076,
+    "ReferenceY": 66.5009430445251,
+    "ReferenceAngle": 4.445016633077307E-05,
+    "MinScore": 0.45,
+    "Revision": "18652df014264291a725d1454cd3efed"
+  },
+  "Datum": {
+    "Enabled": false,
+    "OriginX": 0,
+    "OriginY": 0,
+    "AngleDegrees": 0,
+    "LineItemId": ""
+  },
+  "Calibration": {
+    "Method": "none",
+    "Unit": "mm",
+    "Description": "",
+    "CameraModel": "area_scan_brown",
+    "ImageWidth": 0,
+    "ImageHeight": 0,
+    "CameraParameters": [],
+    "WorldInCameraPose": [],
+    "PlaneZ": 0,
+    "ImagePoints": [],
+    "WorldPoints": []
+  },
+  "Items": [
+    {
+      "Id": "circle-a",
+      "Name": "圆孔 A 直径",
+      "Kind": "Circle",
+      "Roi": {
+        "X1": 0,
+        "Y1": 0,
+        "X2": 0,
+        "Y2": 0,
+        "CenterX": 64,
+        "CenterY": 77,
+        "Radius": 7.5,
+        "SearchWidth": 4
+      },
+      "Nominal": 15,
+      "LowerTolerance": -2,
+      "UpperTolerance": 2,
+      "EvaluateTolerance": true,
+      "ReferenceA": "",
+      "ReferenceB": "",
+      "EdgeThreshold": 20,
+      "EdgeTransition": "all"
+    },
+    {
+      "Id": "circle-b",
+      "Name": "圆孔 B 直径",
+      "Kind": "Circle",
+      "Roi": {
+        "X1": 0,
+        "Y1": 0,
+        "X2": 0,
+        "Y2": 0,
+        "CenterX": 98,
+        "CenterY": 57,
+        "Radius": 7,
+        "SearchWidth": 4
+      },
+      "Nominal": 14,
+      "LowerTolerance": -2,
+      "UpperTolerance": 2,
+      "EvaluateTolerance": true,
+      "ReferenceA": "",
+      "ReferenceB": "",
+      "EdgeThreshold": 20,
+      "EdgeTransition": "all"
+    },
+    {
+      "Id": "line",
+      "Name": "上边线",
+      "Kind": "Line",
+      "Roi": {
+        "X1": 45,
+        "Y1": 35,
+        "X2": 214,
+        "Y2": 35,
+        "CenterX": 0,
+        "CenterY": 0,
+        "Radius": 0,
+        "SearchWidth": 6
+      },
+      "Nominal": 0,
+      "LowerTolerance": -1,
+      "UpperTolerance": 1,
+      "EvaluateTolerance": false,
+      "ReferenceA": "",
+      "ReferenceB": "",
+      "EdgeThreshold": 20,
+      "EdgeTransition": "all"
+    },
+    {
+      "Id": "distance",
+      "Name": "两孔中心距",
+      "Kind": "Distance",
+      "Roi": {
+        "X1": 0,
+        "Y1": 0,
+        "X2": 0,
+        "Y2": 0,
+        "CenterX": 0,
+        "CenterY": 0,
+        "Radius": 0,
+        "SearchWidth": 15
+      },
+      "Nominal": 39.45,
+      "LowerTolerance": -2,
+      "UpperTolerance": 2,
+      "EvaluateTolerance": true,
+      "ReferenceA": "circle-a",
+      "ReferenceB": "circle-b",
+      "EdgeThreshold": 20,
+      "EdgeTransition": "all"
+    }
+  ]
+}

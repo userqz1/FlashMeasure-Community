@@ -1,0 +1,34 @@
+# Build outputs & .NET artifacts
+**/bin/
+**/obj/
+artifacts/
+*.user
+*.suo
+*.cache
+*.log
+*.pdb
+
+# IDE & OS clutter
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary & scratch files
+tmp/
+data/
+*.tmp
+*.bak
+
+# Exclude third-party hardware manuals & legacy SDK backups
+/*.pdf
+.sdk/qivision-before-*/
+
+# Exclude QiVision SDK runtime binaries & IntelliSense XML (kept out of Git; sync via tools/sync-qivision-sdk.ps1 against sdk.lock.json)
+.sdk/qivision/*.dll
+.sdk/qivision/QiVision.Native.xml
+
+# Exclude optional local-only regression fixtures (never commit or redistribute)
+samples/local-fixtures/

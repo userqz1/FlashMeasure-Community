@@ -1,0 +1,363 @@
+{
+  "component": "JM19 private native H264 decoder",
+  "official_url": "https://iphome.hhi.de/suehring/tml/download/jm19.0.zip",
+  "archive_sha256": "5a87ec1b112423748897fb771f249ac6b7cc8a50c3b56350275857346eed9e1f",
+  "compiled_source_list": "cmake/QiVisionH264JmSources.cmake",
+  "compiled_official_C_units": 65,
+  "modified": [
+    {
+      "path": "lcommon/inc/memalloc.h",
+      "officialRawSHA256": "ff82fecc0577fcbf48c5248c7c90dd18ba2f454fae50e67eb1fcd0f3b616957c",
+      "officialLFSHA256": "ceabe68d75c94eb2e06d73ad46ec01e75429a7cedab49db00ab4e8dad6fd00dc",
+      "frozenRawSHA256": "42c58b6331b3a99d5175f0c530ae7a4312cd5c7264acd64c547bfa4ce24bcbac",
+      "derivedLFSHA256": "42c58b6331b3a99d5175f0c530ae7a4312cd5c7264acd64c547bfa4ce24bcbac",
+      "derivedCRLFSHA256": "6212d83ab108162f5c52c156cb9d78c4e2b5357d18b753427164d8f1ce373907",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "lcommon/src/io_tiff.c",
+      "officialRawSHA256": "e64f02169c981c7a47432daecc96d2041e8397c7cc4337d2b4d801de4758b03c",
+      "officialLFSHA256": "db4e14828e98988c52350734909866586db94329062d6b6d679340e07ca57a0b",
+      "frozenRawSHA256": "d3f5ce55080b575b1955d4905c566ee59097f914a5743fbef908fbab973a61d2",
+      "derivedLFSHA256": "23787414b0b3687baaa485392a67333b088b3eabb3b2c7de05c1edaa6f248b55",
+      "derivedCRLFSHA256": "d3f5ce55080b575b1955d4905c566ee59097f914a5743fbef908fbab973a61d2",
+      "strictHunks": 7,
+      "context": 5
+    },
+    {
+      "path": "lcommon/src/mbuffer_common.c",
+      "officialRawSHA256": "9a21f9cbbbf6320eb76dd66d7ce1c55bc47e278b44730675818e62c49d89373e",
+      "officialLFSHA256": "351e19261865cde5ab8352d01a5a6243a36f1faa8d2a80c5ed04a9faf1d03232",
+      "frozenRawSHA256": "cd489f22fc7539c82e31cef050fe77e202cfe390f69e238cc09e5f6bb8835d39",
+      "derivedLFSHA256": "ebb8f52558a96cf3053df4aa8023b4fc1074f8ef1f93e0808e954a351c94af98",
+      "derivedCRLFSHA256": "cd489f22fc7539c82e31cef050fe77e202cfe390f69e238cc09e5f6bb8835d39",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "lcommon/src/parsetcommon.c",
+      "officialRawSHA256": "c448555306813fd196fabb0d11f76411ac590431828447939035e22039068ef1",
+      "officialLFSHA256": "9c999c413a56faac5e781c1edc7e82e8aefa57e5a16a9fcc6c9657574431ed20",
+      "frozenRawSHA256": "136bd34776abb25596252b56fb24611cff9cafa571dfad509d05a156d6fbc20f",
+      "derivedLFSHA256": "eee4bf33903cbe4a8900ab26b4af7a607a2b5e7528066925d0fd1c3d5eb01940",
+      "derivedCRLFSHA256": "136bd34776abb25596252b56fb24611cff9cafa571dfad509d05a156d6fbc20f",
+      "strictHunks": 2,
+      "context": 5
+    },
+    {
+      "path": "lcommon/src/win32.c",
+      "officialRawSHA256": "db4f7e4228c30d9fe64a02a6bd5c20e22537ed45c4c70d5c0d3c05c403f7921e",
+      "officialLFSHA256": "464278879dde088cfe8d7ddce64aeb95eb66dac1201700410450ae4c64d479c1",
+      "frozenRawSHA256": "89627d04bc4f7c7c2af3cb7130edee405dffdf3ecebe48446902757b4d28979f",
+      "derivedLFSHA256": "89627d04bc4f7c7c2af3cb7130edee405dffdf3ecebe48446902757b4d28979f",
+      "derivedCRLFSHA256": "317d9f566fdb6b7f6b9888f55eb6155fa31ba44faf6cfe59c0feebe005eea3d8",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "ldecod/inc/defines.h",
+      "officialRawSHA256": "cf5a2049a09ae51e897bf34359d06fb4188ba767cb953d82a48ea511d3b23ce8",
+      "officialLFSHA256": "e797a9badc300c3092cfe61aaf15e103c1a18493dd56bd4aa97f0eb5643c1475",
+      "frozenRawSHA256": "7d54581a67662873e015a2b44b1b95df8a77b7ee4d95334afbf7bce019d6445c",
+      "derivedLFSHA256": "7d54581a67662873e015a2b44b1b95df8a77b7ee4d95334afbf7bce019d6445c",
+      "derivedCRLFSHA256": "21adbeaf80846b18904e7727aefd356d5fc1ef053f302a4b2d79a70aed223bf8",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "ldecod/inc/global.h",
+      "officialRawSHA256": "ea7f8f13e3fa09b81d4dfe286a6b0ab46c4f94c266a0d3a567b2205ee98913b6",
+      "officialLFSHA256": "995e0cad352d39aa7893927f13fe792ffc69cfa9fcafa709e54eb4dbeeda304a",
+      "frozenRawSHA256": "59e52045fd32dbebd339136f4196e00b3870ceca4d3f92b101fac900fb2320c3",
+      "derivedLFSHA256": "59e52045fd32dbebd339136f4196e00b3870ceca4d3f92b101fac900fb2320c3",
+      "derivedCRLFSHA256": "f5c33270ca4652c6f855522183851f30d01263fdc53dde868a4762589254af8f",
+      "strictHunks": 3,
+      "context": 5
+    },
+    {
+      "path": "ldecod/inc/mbuffer.h",
+      "officialRawSHA256": "522b027454d0d09129078f8a3e924175b58948883d95aecf534ea24d045f717a",
+      "officialLFSHA256": "439aeec0f79e784787779b7753a3df827a17dfd1f2959fccdd0721815e768ba9",
+      "frozenRawSHA256": "a8225c6070ce4cc66c43c9dd518f8a4bd77fa2778b3b0bbcc70e4ba03e43f793",
+      "derivedLFSHA256": "a8225c6070ce4cc66c43c9dd518f8a4bd77fa2778b3b0bbcc70e4ba03e43f793",
+      "derivedCRLFSHA256": "95dbb6ae80d39c6bb9c181b5ef8e899508b0b07e5758bf748fd16dce1bd8bedc",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/annexb.c",
+      "officialRawSHA256": "68e435ed3ffd86721d35405fd8ef0fd3a0a799d1bd8268fba016a4f2b630806b",
+      "officialLFSHA256": "75308adbeaf7858b285f1709e85a1d3cf273d8ce38392b99a4d9a9652caa70df",
+      "frozenRawSHA256": "a1733307077a75969f4c3cfb6292e6d9ee26b8e1ac26c571de199745fede5810",
+      "derivedLFSHA256": "a1733307077a75969f4c3cfb6292e6d9ee26b8e1ac26c571de199745fede5810",
+      "derivedCRLFSHA256": "973643c9be304f8cbd842ad709200901385eb2000d3720aabe9d2f654acc857a",
+      "strictHunks": 4,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/biaridecod.c",
+      "officialRawSHA256": "3431648eb0fd5f1405fa5d1fd0f26e247a7345f2d5fe9532030d4e7808710059",
+      "officialLFSHA256": "e5899f25045697795f08ed14a7bae8f0f4b80c9c17a70da8cc4ed1e8093e6923",
+      "frozenRawSHA256": "9a10617b8590446f91359d5145a55fa6d6c54d68a31a46f6edafb6c88ed8ca73",
+      "derivedLFSHA256": "9a10617b8590446f91359d5145a55fa6d6c54d68a31a46f6edafb6c88ed8ca73",
+      "derivedCRLFSHA256": "5b8a82efb855edd45d6a51d8603a79f862692b856babe2480d518cd47202db1a",
+      "strictHunks": 2,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/erc_do_p.c",
+      "officialRawSHA256": "34adc1bff4269b539e31e246810da4753b17bb54d24b720cc8f45cc30d2543fd",
+      "officialLFSHA256": "a821de73486f04e5c404190b3b20760e6c9bc1ef49fe3149c1fc18915d5e6c38",
+      "frozenRawSHA256": "61cd008947174432f7b4172542a53698042f8b4fdfe2ce353c629749e4221e18",
+      "derivedLFSHA256": "e198b47c95944a33a68d7f485210feb666393f6697f443026a27c2ee5f2561a3",
+      "derivedCRLFSHA256": "61cd008947174432f7b4172542a53698042f8b4fdfe2ce353c629749e4221e18",
+      "strictHunks": 3,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/fmo.c",
+      "officialRawSHA256": "2c7bebb54097878f4287fc3c4440fc424831902bedb5200a50a293290507d98e",
+      "officialLFSHA256": "fef66866a9b1e5644fbd37b68774d2577cbecdf047cefd472365c614589cbba1",
+      "frozenRawSHA256": "a1636ff4ecef62fe6cdc705d299d345202a1f7aa7f07e8199945cbc0f2843bfb",
+      "derivedLFSHA256": "58f360289efce2882d1e34d8020d6f07516337938ddb5fbc5f4cb4f2a4f0933e",
+      "derivedCRLFSHA256": "a1636ff4ecef62fe6cdc705d299d345202a1f7aa7f07e8199945cbc0f2843bfb",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/header.c",
+      "officialRawSHA256": "294e190a505c42c62b451e8bd75b08a2fa6eeb5f3d82e57b9fa4a7cdabed7623",
+      "officialLFSHA256": "a138f3ab231f066e4b931deb43f68edea5c820ac72a6ebe7b3936af12d1652aa",
+      "frozenRawSHA256": "c9f136845ebceaf0dfc2cb8c5c8d61bdec5b91d7d7046ad3106a5b6214cd1c4c",
+      "derivedLFSHA256": "d1529d764de9e359f35ac4f633b4699c1f8e8626a98591219a88338daf86d9dc",
+      "derivedCRLFSHA256": "c9f136845ebceaf0dfc2cb8c5c8d61bdec5b91d7d7046ad3106a5b6214cd1c4c",
+      "strictHunks": 7,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/image.c",
+      "officialRawSHA256": "31df79371a414a70a9281e6135a61201d0133f01506781abcad45f713def14eb",
+      "officialLFSHA256": "5ed9e765bf3ce00e137837066b48a2ade4ca53facf4710caf73a575d01286541",
+      "frozenRawSHA256": "3c9f3e0d4d520999e768402334dd47d87a0373df6905d521b51a2822283f95b7",
+      "derivedLFSHA256": "3c9f3e0d4d520999e768402334dd47d87a0373df6905d521b51a2822283f95b7",
+      "derivedCRLFSHA256": "157d9b3162bbace492c6b2e35a4035ea2d17588cea55532529467491afa9e75a",
+      "strictHunks": 13,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/ldecod.c",
+      "officialRawSHA256": "c6b8c2ec2fcec89fc505a00e1008d392f7b79009b6b51f6d006d79958c64ebfe",
+      "officialLFSHA256": "aa031870b161589d7fa2a6736b243dac37be6206b7fd306d9b68542eb8c0c4e9",
+      "frozenRawSHA256": "08414a4447a82a7dff842bf794a1374da03ecc6b0e493bbb9ab24618b1f2422b",
+      "derivedLFSHA256": "08414a4447a82a7dff842bf794a1374da03ecc6b0e493bbb9ab24618b1f2422b",
+      "derivedCRLFSHA256": "85e89b9a9d07cd8441cb5717ae8cbb0f9fbf46c806477e0d8798bf5c9d57e6f4",
+      "strictHunks": 4,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/loop_filter_mbaff.c",
+      "officialRawSHA256": "8c4a59a8ee7b4ec8a3eee168270a83676fbbe7634dbb9cb707da93f91c2a5b1c",
+      "officialLFSHA256": "68b2bb3fe96c1d2c51766fed8fe433877dab2c59637ffd12dbf7955181e54987",
+      "frozenRawSHA256": "252691eba5bc7687405d29ab3cc85cf17e8002ddbb4989d10f68da9dcd6bdd74",
+      "derivedLFSHA256": "83cc4b60beabae8695ade94255faba40542c4ca66215f851c61888d80d3bba02",
+      "derivedCRLFSHA256": "252691eba5bc7687405d29ab3cc85cf17e8002ddbb4989d10f68da9dcd6bdd74",
+      "strictHunks": 2,
+      "context": 20
+    },
+    {
+      "path": "ldecod/src/loopFilter.c",
+      "officialRawSHA256": "2fe84f6d52f32531c499e08ca3d7e3c6a72793d93a0d4e129221a28dda80df02",
+      "officialLFSHA256": "70cc29dd1cc7d0812061df9f889d9d61b7219befcde21dc81995b9f6392a492e",
+      "frozenRawSHA256": "e393f35bbaf086ac3fbaa3c28643208747dcd50d5655f19b493339b23621f268",
+      "derivedLFSHA256": "5c4b9d56b4921f9304cac0bd13ec470605e27bfd361a6378f572112b1cb27ff0",
+      "derivedCRLFSHA256": "e393f35bbaf086ac3fbaa3c28643208747dcd50d5655f19b493339b23621f268",
+      "strictHunks": 3,
+      "context": 20
+    },
+    {
+      "path": "ldecod/src/macroblock.c",
+      "officialRawSHA256": "56f5e18566c931989eebd56f1d78beccbd9c306daecc1a6d8fb872574a3c0a62",
+      "officialLFSHA256": "a10cb3646b5a5f939adc3738c8157182316cd311e6fcb0c11d17116d92bf8a7e",
+      "frozenRawSHA256": "e45cb0d3cc867981569dc37f36f71574f2e066510d0725d3816bf1a86b3dc287",
+      "derivedLFSHA256": "3c1917097233c2da19635ea8cc169ffe12021e26815926003003a5f1634795de",
+      "derivedCRLFSHA256": "e45cb0d3cc867981569dc37f36f71574f2e066510d0725d3816bf1a86b3dc287",
+      "strictHunks": 2,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/mb_prediction.c",
+      "officialRawSHA256": "5f1ac7f7a6e2a6c3e116930a72789052ab375835a9037fb715a3f17324f1d19e",
+      "officialLFSHA256": "d1d6a59d0d638af101e6c683ac5643430ef331e6a98a5b87602e68a92a29d6e1",
+      "frozenRawSHA256": "32af28cad89c2a08ac47c75f965836f911f41c810d32acd0de5572520d873cf5",
+      "derivedLFSHA256": "ea2cad26bd83fcb6ae83304289762deb7e65ce039dd184d3b360639d639ccee0",
+      "derivedCRLFSHA256": "32af28cad89c2a08ac47c75f965836f911f41c810d32acd0de5572520d873cf5",
+      "strictHunks": 5,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/mb_read.c",
+      "officialRawSHA256": "4e2a883e20a9e8f6b14158a7df8ac23a9bbeb0f42f3a64c5970558a4f691ce64",
+      "officialLFSHA256": "380dde1da3e653563b6e2eb6d8c6e1254c2977a620d730811a260dc9dae4690e",
+      "frozenRawSHA256": "58f286547404aa3ea223363e0353847cf5dbbd60300727968f9a7c381ba44181",
+      "derivedLFSHA256": "58f286547404aa3ea223363e0353847cf5dbbd60300727968f9a7c381ba44181",
+      "derivedCRLFSHA256": "1cd3eb92bede1005e4dacb0db252b7214f5ba10b49ac091ebe9536b149877633",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/mbuffer.c",
+      "officialRawSHA256": "181af83523120e828d59cab96cfbd2d96b98b1ab62fac3298be78063bd781edb",
+      "officialLFSHA256": "af9964b6419bbaf6696047b210ade042845a68d4b25756fc20341a1df15fcfcc",
+      "frozenRawSHA256": "21b143ae6c2aae9d587a81028da7206cff77328bb75e5a35dba88ed1ad63e598",
+      "derivedLFSHA256": "21b143ae6c2aae9d587a81028da7206cff77328bb75e5a35dba88ed1ad63e598",
+      "derivedCRLFSHA256": "c8e1326b81e96e029b9e6e8d019343964739b46b357b81fddb44e41705fc5253",
+      "strictHunks": 13,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/mc_direct.c",
+      "officialRawSHA256": "5fc61def051103e2fc69c787faa658689815792a7cc54ec60e5c6d1b6923992f",
+      "officialLFSHA256": "0e70e565d63d29171314a9d717c726670f40419eac50dad0c13d5ed0cdd5558c",
+      "frozenRawSHA256": "ec3dba11c27e6db56a686f0ed07c534813ee993396afb08b0a124363925810a5",
+      "derivedLFSHA256": "7b589060a23a3ca67e1f2da9165ed7cf316a6448a8aaed650ef941afcb66ced5",
+      "derivedCRLFSHA256": "ec3dba11c27e6db56a686f0ed07c534813ee993396afb08b0a124363925810a5",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/mc_prediction.c",
+      "officialRawSHA256": "080e2f4cff885bad1db703037462ba2c0af6754ad39c01f65301358841fc6a42",
+      "officialLFSHA256": "bb15fe7d4718ec4727f1b2aa3d90e74a8ff5f7519870aeff08b2781ce26f9a03",
+      "frozenRawSHA256": "9e84acf39f0e54b6e68150aa2a2337f98b56974bcfd0bdb1bdfb45e1f53eb775",
+      "derivedLFSHA256": "e178171d45e17cac34c060fb4aecfdf2f898637e2c0de38887f4cea1989f79b9",
+      "derivedCRLFSHA256": "9e84acf39f0e54b6e68150aa2a2337f98b56974bcfd0bdb1bdfb45e1f53eb775",
+      "strictHunks": 2,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/nal.c",
+      "officialRawSHA256": "7d4c2241138e7d323f5ebfff319448ef3c43e96b4a26084ea830b4faabcc4411",
+      "officialLFSHA256": "d54a2e3d39d358e5a3b5a90519c4330970e15f60afb94feb852bbde879e49711",
+      "frozenRawSHA256": "f5a35fe02ba4fc5cb51f5b462e5169577951407fc5038256ba80d805ee2ae9af",
+      "derivedLFSHA256": "a95815869f2af3e9716686efe437d1f080b4c4d1b184103d1755bf7703d9d253",
+      "derivedCRLFSHA256": "f5a35fe02ba4fc5cb51f5b462e5169577951407fc5038256ba80d805ee2ae9af",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/nalu.c",
+      "officialRawSHA256": "8ccf8a3501a36cb7d0bb5fd95af0904b9bbb022b0e0a7505a288de1a1c084209",
+      "officialLFSHA256": "38884221fdae840ec6c9580a590d158ecbf603e0651d23f4c77d2d5967631b48",
+      "frozenRawSHA256": "af6a2ece68143a5b5d2ef6129917469a390d2d04cf9ac10ccba612c54f3aad99",
+      "derivedLFSHA256": "4c972d5113c0bbc2602cbaec7fb80ef69b6e67433f31521205609475ee11160b",
+      "derivedCRLFSHA256": "af6a2ece68143a5b5d2ef6129917469a390d2d04cf9ac10ccba612c54f3aad99",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/output.c",
+      "officialRawSHA256": "0fe0467153a978402c15ceb671c3bac2ed17d8456a97a06ebf7478f50d568181",
+      "officialLFSHA256": "9e3837f1974c7b7e606c86d7508c0b114886bc5f9d8b4a920a7e46bbdffb9285",
+      "frozenRawSHA256": "baf98df572a9bbad130ab77d54c1b84537e83d45931702a5a7d9d09f6058c52d",
+      "derivedLFSHA256": "baf98df572a9bbad130ab77d54c1b84537e83d45931702a5a7d9d09f6058c52d",
+      "derivedCRLFSHA256": "f88d43922913b1314af554ee77e70856c9d461bd72073d85b866cfccad488d22",
+      "strictHunks": 2,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/parset.c",
+      "officialRawSHA256": "dac19e5943885920328900437ea59d18ed5ff617e5f200d9cd76c05855908179",
+      "officialLFSHA256": "7d225bb7e1537e66ff95d087d1ce81f463dc5897e8af25017ec22af6a8419e09",
+      "frozenRawSHA256": "7a976aa135d35d5326323dcb875efd5441bf97fb33d5c7b3d53bdb24ec9b00b2",
+      "derivedLFSHA256": "7a976aa135d35d5326323dcb875efd5441bf97fb33d5c7b3d53bdb24ec9b00b2",
+      "derivedCRLFSHA256": "5ae9c80a2e8eec0d94c76bcb7e43e36f710c1388e9a3bcbe221c55b361a101bf",
+      "strictHunks": 9,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/read_comp_cabac.c",
+      "officialRawSHA256": "43fb678d6e37ca27940bc48055288e04dfbbc2d51e477dd4099e5dcd80c09ecc",
+      "officialLFSHA256": "4d8900e4e6eec87eb456b566162c12819538d5893832213e789bc7f1360ecfca",
+      "frozenRawSHA256": "042f37d9bb0b4ebcf4210a50954330df69be5e3766db342d21776508c420ac5d",
+      "derivedLFSHA256": "6e9692a2bb83e12728758ff24f04910d7e49bd6590ea360830e9287e9b5c2664",
+      "derivedCRLFSHA256": "042f37d9bb0b4ebcf4210a50954330df69be5e3766db342d21776508c420ac5d",
+      "strictHunks": 3,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/read_comp_cavlc.c",
+      "officialRawSHA256": "778aba44c450f7e30060bbfbc2efa6f9934fb19f5f09fffc8f7280dff2a25fc3",
+      "officialLFSHA256": "3e10aef5b67262236bec8da1c2a7dd1078a0b702a420d5942ea85a10211cec00",
+      "frozenRawSHA256": "15eaf85676691fdfc72f15565a3883a2468bd929e994cb989bfd01d9276c497f",
+      "derivedLFSHA256": "ceedc6dc3a05a92903cb4ef68a721cd26458749868b6dac20c7518fa9db2b1d6",
+      "derivedCRLFSHA256": "15eaf85676691fdfc72f15565a3883a2468bd929e994cb989bfd01d9276c497f",
+      "strictHunks": 1,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/rtp.c",
+      "officialRawSHA256": "b910fba43bc75070ed7a5b10cd2a199b463e98e9c0b2f54cfdcaba9e48c83f23",
+      "officialLFSHA256": "d2d7dd648de8a5cf1eb34a810b4b690ad35dcaa7db1dce75567e9d26f6d109f0",
+      "frozenRawSHA256": "6db8f86402edaad9bb3fc110b45d90103ee3f4a88c2e55d4e7ecfd71d65f2eee",
+      "derivedLFSHA256": "b715e48bc6c3a1891bc7c63fb6cd1678e15c3cf5e109688228c5a4fb239ec8d0",
+      "derivedCRLFSHA256": "6db8f86402edaad9bb3fc110b45d90103ee3f4a88c2e55d4e7ecfd71d65f2eee",
+      "strictHunks": 5,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/sei.c",
+      "officialRawSHA256": "c3b5dd4359a69df44d0195c4837085447fd55a3cb1704aa5eae8d75873d90016",
+      "officialLFSHA256": "08255d9f7641b1f6809a803c71cfce7969ec172f5e1f08d8000a2aa65c00c4b4",
+      "frozenRawSHA256": "dd8e1c01991af20b43f804c0084cd1ab981f0126a125ca6da3b3be396d9d8f53",
+      "derivedLFSHA256": "9f458608e20a2b06a618557fa9d37615bc856e13a57f53b5eee859631d579b19",
+      "derivedCRLFSHA256": "dd8e1c01991af20b43f804c0084cd1ab981f0126a125ca6da3b3be396d9d8f53",
+      "strictHunks": 4,
+      "context": 5
+    },
+    {
+      "path": "ldecod/src/vlc.c",
+      "officialRawSHA256": "b0c59e6416b34aea522c6a1074ec368be88f6eb48a9a53a74340d43907d050d9",
+      "officialLFSHA256": "b8e4213cfbc28fb3f4ccf8e54fffe5fd53768685426edff61a323fa83b8007bf",
+      "frozenRawSHA256": "fc202a3967082fdf2840f1f70b412527c4e8e6a725140eed2912be3e3fd2729b",
+      "derivedLFSHA256": "fc202a3967082fdf2840f1f70b412527c4e8e6a725140eed2912be3e3fd2729b",
+      "derivedCRLFSHA256": "aca0a9eec444a4b1422319b224af35fc6ad741ee6beb40b36138b1650392009e",
+      "strictHunks": 14,
+      "context": 5
+    }
+  ],
+  "patch_policy": "Raw official or exact already-derived bytes only;strict unique hunks after LF normalization,final SHA;trailing whitespace encoded in data then restored;original single-byte comment encoding retained.",
+  "patch_cmake_sha256": "907d4f8a9f42a7d561e1907a56288010fb2726efd40b4e6c030728c63d8dd934",
+  "private_symbol_prefix_header": "src/Internal/EncodedRasterAdvancedH264NativeJmPrefix.h",
+  "prefix_header_sha256": "1473017b29e2997a60ae8198122d8fe4608a5df420af87897174baf9f3028daa",
+  "production_approval": "explicit C9 owner decisions",
+  "notices": [
+    "COPYRIGHT_ISO_IEC.txt",
+    "COPYRIGHT_ITU.txt",
+    "disclaimer.txt"
+  ],
+  "patent_grant": false,
+  "candidate_scope": "MSVC native correctness;platform/performance/hardware/release not certified",
+  "derivation": "Strict uniquely matched contexts; canonical LF and exact LF/CRLF derived hashes. Unknown bytes refused; idempotent known output.",
+  "prefixed_JM_definitions": 567,
+  "excluded_CRT_inline_symbols": [
+    "_snprintf",
+    "sprintf",
+    "sscanf"
+  ],
+  "all_source_guard": {
+    "path": "cmake/QiVisionH264JmAllSources.cmake",
+    "sha256": "6628391b1c27fb261b32a2df2bc1777ce7126bdc917d343c4ce20eef308987cd",
+    "files": 140,
+    "scope": "all official common/decoder C and headers plus 3 full notices; inventory rejects added C/headers",
+    "authority": "verified official ZIP inventory, not an unpacked build tree"
+  },
+  "excluded_archive_header_fields": [
+    "mode",
+    "size"
+  ],
+  "actual_JM_definition_breakdown": {
+    "functions": 556,
+    "data": 11
+  }
+}

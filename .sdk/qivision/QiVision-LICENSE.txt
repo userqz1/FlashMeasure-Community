@@ -1,0 +1,81 @@
+QiVision Commercial Software License Agreement (EULA)
+
+Copyright (c) 2025-2026 QiVision. All rights reserved.
+
+IMPORTANT - READ CAREFULLY:
+This QiVision Commercial Software License Agreement ("Agreement") is a legal
+agreement between you (either an individual or a single legal entity,
+"Licensee") and QiVision ("Licensor") governing your installation and use of
+the QiVision Software Development Kit, runtime libraries, language bindings,
+header files, tools, models, examples, and documentation (collectively, the
+"Software").
+
+1. Proprietary Rights and Ownership
+The Software is proprietary, closed-source commercial software protected by
+copyright laws, trade secret laws, and international intellectual property
+treaties. The Software is licensed, not sold. Licensor retains all right,
+title, and interest in and to the Software, including all intellectual property
+rights therein. No open-source license (including MIT, BSD, or Apache) is
+granted to the Software itself.
+
+2. Grant of License
+Subject to Licensee's strict compliance with this Agreement and any separate
+executed commercial sales agreement, order form, or authorized hardware/file
+license entitlement ("Commercial Order"), Licensor grants Licensee a limited,
+non-exclusive, non-transferable, non-sublicensable, revocable license to:
+  (a) install and use the Software solely within the licensed scope, edition,
+      module entitlements, seat/node limits, and duration specified in the
+      applicable Commercial Order or license entitlement; and
+  (b) distribute permitted QiVision runtime binaries only as integrated into
+      Licensee's authorized end-user application(s) and strictly in accordance
+      with the runtime deployment rights granted in the Commercial Order.
+
+3. Restrictions
+Except as expressly authorized in writing by Licensor or strictly required by
+mandatory applicable law, Licensee shall NOT:
+  (a) copy, publish, distribute, rent, lease, lend, sell, resell, sublicense,
+      or transfer the Software, in whole or in part, to any third party;
+  (b) bypass, disable, circumvent, tamper with, or remove any licensing,
+      hardware-key, dongle, entitlement, or technical protection mechanism;
+  (c) reverse engineer, decompile, disassemble, or otherwise attempt to derive
+      the source code, underlying algorithms, internal data structures, or
+      trade secrets of the Software;
+  (d) expose, wrap, or repackage the Software as a standalone vision library,
+      SDK, cloud API, or competing development toolkit; or
+  (e) remove or obscure any copyright, trademark, or proprietary notice in the
+      Software.
+
+4. Evaluation and Preview Use
+If the Software is provided for evaluation or preview purposes without a paid
+Commercial Order, Licensee may use the Software solely for internal,
+non-production evaluation during the authorized evaluation period. Production
+or commercial deployment requires a valid Commercial Order and runtime
+entitlement.
+
+5. Third-Party Components
+The Software may include or dynamically load third-party software components
+governed by their own separate license terms. Applicable third-party licenses,
+copyright notices, and dynamic-linking disclosures are provided in
+THIRD_PARTY_LICENSES.md and the licenses directory accompanying the Software.
+Nothing in this Agreement restricts rights granted under applicable open-source
+licenses with respect to those separate third-party components.
+
+6. Warranty Disclaimer and Limitation of Liability
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, UNLESS EXPRESSLY STATED IN A
+SEPARATE SIGNED COMMERCIAL ORDER, THE SOFTWARE IS PROVIDED "AS IS" WITHOUT
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING IMPLIED WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
+CONSEQUENTIAL, OR EXEMPLARY DAMAGES, OR LOSS OF PROFITS, DATA, OR PRODUCTION,
+ARISING OUT OF OR RELATED TO THIS AGREEMENT OR USE OF THE SOFTWARE.
+
+7. Termination
+This Agreement is effective until terminated. Licensor may terminate this
+Agreement immediately if Licensee breaches any term hereof. Upon termination,
+Licensee must immediately cease all use of the Software and destroy all copies
+in Licensee's possession or control.
+
+8. General
+If Licensee has executed a separate signed commercial license agreement with
+Licensor covering the Software, the terms of that signed agreement shall
+prevail to the extent of any conflict with this Agreement.

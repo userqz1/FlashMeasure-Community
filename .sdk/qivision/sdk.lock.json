@@ -1,0 +1,383 @@
+{
+  "format": "qivision.studio2d.local-sdk",
+  "version": 3,
+  "combinationDigest": "4fc6a9d28c44479cf9af3c613dbc7513c3ec38df119ee2fda9b7df449fac229e",
+  "identity": {
+    "platform": "windows-x64",
+    "deploymentForm": "Form-B (QiVision.dll shared core + qivision_c.dll thin C ABI)",
+    "operatorApiVersion": "2.2.0",
+    "exportedSymbols": 1545,
+    "sourceCommit": "3e89287ea6bdaaba7fcbe2cf842b80f60482460c",
+    "bindingVersion": "2.2.0.0",
+    "files": [
+      {
+        "file": "QiVision.dll",
+        "sha256": "43a31117c52dbbea301dcf56ae46a6e05aacfaf12a2f2570785a951982dabc05",
+        "byteLength": 40460800
+      },
+      {
+        "file": "qivision_c.dll",
+        "sha256": "cdb4a70d983e30885b7aa24cc1b02122197eada1963c9ee3f78e7dff04a58eab",
+        "byteLength": 1476096
+      },
+      {
+        "file": "QiVision.Native.dll",
+        "sha256": "1f81e81dc93fb75b414de330aaf64d0f4fed42d200e61228b56975d9cd2a36b1",
+        "byteLength": 735232
+      }
+    ],
+    "licenses": [
+      {
+        "file": "QiVision-LICENSE.txt",
+        "sha256": "b18852dc603e8715cda2c70edfe276b23954a7efbfed55ef85a9471df1a50c5f",
+        "byteLength": 4506
+      },
+      {
+        "file": "QiVision-THIRD_PARTY_LICENSES.txt",
+        "sha256": "1e3c1f99092d372250c868e389c36811e820dd3202133e4947b937634dc04ad4",
+        "byteLength": 12621
+      },
+      {
+        "file": "ONNXRuntime-LICENSE.txt",
+        "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+        "byteLength": 1094
+      },
+      {
+        "file": "ONNXRuntime-ThirdPartyNotices.txt",
+        "sha256": "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866",
+        "byteLength": 331175
+      },
+      {
+        "file": "GenICam-LICENSE.pdf",
+        "sha256": "7214a26fe782821cab04c86636db2bd02ac59c5f9cd41e3d2eef32a2b98d79ee",
+        "byteLength": 270182
+      },
+      {
+        "file": "GenICam-CLSerAll_LICENSE.txt",
+        "sha256": "8b2eaf0900884bd2276c623a6f75d7bfad6c71a4e3ec8d1d0147be14c7caba31",
+        "byteLength": 2242
+      },
+      {
+        "file": "GenICam-expat-COPYING.txt",
+        "sha256": "8a9cfe4b5924f4b25881aa0c9f5e4561c5f31065d0c4a13cdcdbcf917edf39aa",
+        "byteLength": 1165
+      },
+      {
+        "file": "GenICam-genx-LICENSE.txt",
+        "sha256": "8a570ccc545944249c13c55b3d01d6acaba1aef80ac222b79457b4de8a84414a",
+        "byteLength": 1159
+      },
+      {
+        "file": "GenICam-miniz_LICENSE.txt",
+        "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3",
+        "byteLength": 1184
+      },
+      {
+        "file": "GenICam-MIT_License.txt",
+        "sha256": "d0cf1e347efbb9eb6754d81d3e91c5685e1ebd295fd96beee771a7faad39682e",
+        "byteLength": 1160
+      },
+      {
+        "file": "GenICam-pcre2_License.txt",
+        "sha256": "fa70c954a36aa4404cf8b9cb840a70aadabf6848c51e704b9cfc3bcae0cfea25",
+        "byteLength": 3057
+      },
+      {
+        "file": "GenICam-regexp-LICENSE.txt",
+        "sha256": "cd6d1e4862808bcd60e9393d9833b7f5c571f645b1397c85089953f446c377c5",
+        "byteLength": 1350
+      },
+      {
+        "file": "GenICam-xxhash_License.txt",
+        "sha256": "ef87b7b79f4c48edd555809ab0e97b780940925589b7d5f9ff26025410c87c4a",
+        "byteLength": 1338
+      },
+      {
+        "file": "GenICam-zlib-LICENSE.txt",
+        "sha256": "9acf1746c943f501ecdd67a7c589c23f3a6330cde4489ee6c6eb4983bad063e5",
+        "byteLength": 1026
+      },
+      {
+        "file": "jm19.0-COPYRIGHT_ISO_IEC.txt",
+        "sha256": "bb67d6cb012d8d359cf03be2d15f9c6bad345e672b9fcbebdc8626624ad5148d",
+        "byteLength": 1092
+      },
+      {
+        "file": "jm19.0-COPYRIGHT_ITU.txt",
+        "sha256": "a0d0e8d851f94c48c94eee2902be72316de177432b8bd63924e73252499af543",
+        "byteLength": 1383
+      },
+      {
+        "file": "jm19.0-disclaimer.txt",
+        "sha256": "b55deea9fef69df55bd75d264f571a08007aa7c0515647570015ed0a10de5b36",
+        "byteLength": 1069
+      },
+      {
+        "file": "jm19.0-source-contract.txt",
+        "sha256": "2a64104edf502aa8cd09f864d9238cd02441fd292f6f25bc28639d37ef460beb",
+        "byteLength": 20348
+      },
+      {
+        "file": "pcre2-PCRE2-AUTHORS.txt",
+        "sha256": "412ace3355a4d6a4d835c350a7df172903811eafda7b13500dacf58429ee757e",
+        "byteLength": 4232
+      },
+      {
+        "file": "pcre2-PCRE2-COPYING.txt",
+        "sha256": "99272c55f3dcfa07a8a7e15a5c1a33096e4727de74241d65fa049fccfdd59507",
+        "byteLength": 97
+      },
+      {
+        "file": "pcre2-PCRE2-LICENCE.txt",
+        "sha256": "197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811",
+        "byteLength": 4011
+      },
+      {
+        "file": "pocketfft-LICENSE.txt",
+        "sha256": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+        "byteLength": 1498
+      },
+      {
+        "file": "pocketfft-QIVISION_METADATA.txt",
+        "sha256": "14dd482bb8878eed2cca355a6f570ce48e7b30e8e006bbece983c439776c98d8",
+        "byteLength": 2013
+      },
+      {
+        "file": "codec-libjpeg-turbo-3.1.3-LICENSE.txt",
+        "sha256": "afe0ddf5998ff197639390ee1cb0bd6b9c1a996f63c3742f0c9c3d1117155d07",
+        "byteLength": 5755
+      },
+      {
+        "file": "codec-libjpeg-turbo-3.1.3-README.txt",
+        "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+        "byteLength": 13059
+      },
+      {
+        "file": "codec-openh264-2.6.0-qivision-decoder-LICENSE.txt",
+        "sha256": "1ca9a98d1b5c6d6f0411c6cb8732299670fafbc33b92fedeca8a86b1e4d3d72e",
+        "byteLength": 1317
+      },
+      {
+        "file": "codec-openjpeg-2.5.4-LICENSE.txt",
+        "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+        "byteLength": 2112
+      },
+      {
+        "file": "codec-QIVISION_METADATA.txt",
+        "sha256": "c5baf86a907b116c672eff06ea0a5770a1482b35555e154ce83b2be3af67f20c",
+        "byteLength": 5441
+      },
+      {
+        "file": "codec-svt-jpeg-xs-0.9.0-qivision-decoder-AOM-LICENSE.txt",
+        "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+        "byteLength": 1316
+      },
+      {
+        "file": "codec-svt-jpeg-xs-0.9.0-qivision-decoder-AOM-PATENTS.txt",
+        "sha256": "661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61",
+        "byteLength": 5701
+      },
+      {
+        "file": "codec-svt-jpeg-xs-0.9.0-qivision-decoder-LICENSE.txt",
+        "sha256": "a837dccd935f55baccd31e0ac180d69bc7987ec80704cec98adf5dfc0382ae47",
+        "byteLength": 2862
+      },
+      {
+        "file": "codec-tiff-4.7.2-LICENSE.txt",
+        "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+        "byteLength": 2416
+      },
+      {
+        "file": "codec-zlib-1.3.2-LICENSE.txt",
+        "sha256": "439c75ab12b340c5362b9d4b08ff05ec3a4d0eb7667a6fff49a9b16d8795c78e",
+        "byteLength": 1024
+      }
+    ]
+  },
+  "files": [
+    {
+      "file": "QiVision.dll",
+      "sha256": "43a31117c52dbbea301dcf56ae46a6e05aacfaf12a2f2570785a951982dabc05",
+      "byteLength": 40460800
+    },
+    {
+      "file": "qivision_c.dll",
+      "sha256": "cdb4a70d983e30885b7aa24cc1b02122197eada1963c9ee3f78e7dff04a58eab",
+      "byteLength": 1476096
+    },
+    {
+      "file": "QiVision.Native.dll",
+      "sha256": "1f81e81dc93fb75b414de330aaf64d0f4fed42d200e61228b56975d9cd2a36b1",
+      "byteLength": 735232
+    }
+  ],
+  "licenses": [
+    {
+      "file": "QiVision-LICENSE.txt",
+      "sha256": "b18852dc603e8715cda2c70edfe276b23954a7efbfed55ef85a9471df1a50c5f",
+      "byteLength": 4506
+    },
+    {
+      "file": "QiVision-THIRD_PARTY_LICENSES.txt",
+      "sha256": "1e3c1f99092d372250c868e389c36811e820dd3202133e4947b937634dc04ad4",
+      "byteLength": 12621
+    },
+    {
+      "file": "ONNXRuntime-LICENSE.txt",
+      "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+      "byteLength": 1094
+    },
+    {
+      "file": "ONNXRuntime-ThirdPartyNotices.txt",
+      "sha256": "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866",
+      "byteLength": 331175
+    },
+    {
+      "file": "GenICam-LICENSE.pdf",
+      "sha256": "7214a26fe782821cab04c86636db2bd02ac59c5f9cd41e3d2eef32a2b98d79ee",
+      "byteLength": 270182
+    },
+    {
+      "file": "GenICam-CLSerAll_LICENSE.txt",
+      "sha256": "8b2eaf0900884bd2276c623a6f75d7bfad6c71a4e3ec8d1d0147be14c7caba31",
+      "byteLength": 2242
+    },
+    {
+      "file": "GenICam-expat-COPYING.txt",
+      "sha256": "8a9cfe4b5924f4b25881aa0c9f5e4561c5f31065d0c4a13cdcdbcf917edf39aa",
+      "byteLength": 1165
+    },
+    {
+      "file": "GenICam-genx-LICENSE.txt",
+      "sha256": "8a570ccc545944249c13c55b3d01d6acaba1aef80ac222b79457b4de8a84414a",
+      "byteLength": 1159
+    },
+    {
+      "file": "GenICam-miniz_LICENSE.txt",
+      "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3",
+      "byteLength": 1184
+    },
+    {
+      "file": "GenICam-MIT_License.txt",
+      "sha256": "d0cf1e347efbb9eb6754d81d3e91c5685e1ebd295fd96beee771a7faad39682e",
+      "byteLength": 1160
+    },
+    {
+      "file": "GenICam-pcre2_License.txt",
+      "sha256": "fa70c954a36aa4404cf8b9cb840a70aadabf6848c51e704b9cfc3bcae0cfea25",
+      "byteLength": 3057
+    },
+    {
+      "file": "GenICam-regexp-LICENSE.txt",
+      "sha256": "cd6d1e4862808bcd60e9393d9833b7f5c571f645b1397c85089953f446c377c5",
+      "byteLength": 1350
+    },
+    {
+      "file": "GenICam-xxhash_License.txt",
+      "sha256": "ef87b7b79f4c48edd555809ab0e97b780940925589b7d5f9ff26025410c87c4a",
+      "byteLength": 1338
+    },
+    {
+      "file": "GenICam-zlib-LICENSE.txt",
+      "sha256": "9acf1746c943f501ecdd67a7c589c23f3a6330cde4489ee6c6eb4983bad063e5",
+      "byteLength": 1026
+    },
+    {
+      "file": "jm19.0-COPYRIGHT_ISO_IEC.txt",
+      "sha256": "bb67d6cb012d8d359cf03be2d15f9c6bad345e672b9fcbebdc8626624ad5148d",
+      "byteLength": 1092
+    },
+    {
+      "file": "jm19.0-COPYRIGHT_ITU.txt",
+      "sha256": "a0d0e8d851f94c48c94eee2902be72316de177432b8bd63924e73252499af543",
+      "byteLength": 1383
+    },
+    {
+      "file": "jm19.0-disclaimer.txt",
+      "sha256": "b55deea9fef69df55bd75d264f571a08007aa7c0515647570015ed0a10de5b36",
+      "byteLength": 1069
+    },
+    {
+      "file": "jm19.0-source-contract.txt",
+      "sha256": "2a64104edf502aa8cd09f864d9238cd02441fd292f6f25bc28639d37ef460beb",
+      "byteLength": 20348
+    },
+    {
+      "file": "pcre2-PCRE2-AUTHORS.txt",
+      "sha256": "412ace3355a4d6a4d835c350a7df172903811eafda7b13500dacf58429ee757e",
+      "byteLength": 4232
+    },
+    {
+      "file": "pcre2-PCRE2-COPYING.txt",
+      "sha256": "99272c55f3dcfa07a8a7e15a5c1a33096e4727de74241d65fa049fccfdd59507",
+      "byteLength": 97
+    },
+    {
+      "file": "pcre2-PCRE2-LICENCE.txt",
+      "sha256": "197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811",
+      "byteLength": 4011
+    },
+    {
+      "file": "pocketfft-LICENSE.txt",
+      "sha256": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+      "byteLength": 1498
+    },
+    {
+      "file": "pocketfft-QIVISION_METADATA.txt",
+      "sha256": "14dd482bb8878eed2cca355a6f570ce48e7b30e8e006bbece983c439776c98d8",
+      "byteLength": 2013
+    },
+    {
+      "file": "codec-libjpeg-turbo-3.1.3-LICENSE.txt",
+      "sha256": "afe0ddf5998ff197639390ee1cb0bd6b9c1a996f63c3742f0c9c3d1117155d07",
+      "byteLength": 5755
+    },
+    {
+      "file": "codec-libjpeg-turbo-3.1.3-README.txt",
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+      "byteLength": 13059
+    },
+    {
+      "file": "codec-openh264-2.6.0-qivision-decoder-LICENSE.txt",
+      "sha256": "1ca9a98d1b5c6d6f0411c6cb8732299670fafbc33b92fedeca8a86b1e4d3d72e",
+      "byteLength": 1317
+    },
+    {
+      "file": "codec-openjpeg-2.5.4-LICENSE.txt",
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+      "byteLength": 2112
+    },
+    {
+      "file": "codec-QIVISION_METADATA.txt",
+      "sha256": "c5baf86a907b116c672eff06ea0a5770a1482b35555e154ce83b2be3af67f20c",
+      "byteLength": 5441
+    },
+    {
+      "file": "codec-svt-jpeg-xs-0.9.0-qivision-decoder-AOM-LICENSE.txt",
+      "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+      "byteLength": 1316
+    },
+    {
+      "file": "codec-svt-jpeg-xs-0.9.0-qivision-decoder-AOM-PATENTS.txt",
+      "sha256": "661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61",
+      "byteLength": 5701
+    },
+    {
+      "file": "codec-svt-jpeg-xs-0.9.0-qivision-decoder-LICENSE.txt",
+      "sha256": "a837dccd935f55baccd31e0ac180d69bc7987ec80704cec98adf5dfc0382ae47",
+      "byteLength": 2862
+    },
+    {
+      "file": "codec-tiff-4.7.2-LICENSE.txt",
+      "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+      "byteLength": 2416
+    },
+    {
+      "file": "codec-zlib-1.3.2-LICENSE.txt",
+      "sha256": "439c75ab12b340c5362b9d4b08ff05ec3a4d0eb7667a6fff49a9b16d8795c78e",
+      "byteLength": 1024
+    }
+  ],
+  "importedUtc": "2026-12-10T15:14:48.2691214+00:00",
+  "provenance": "Authoritative Form-B shared release (QiVision.dll + qivision_c.dll + QiVision.Native.dll, commit 3e89287ea, Operator API 2.2.0, 1,545/1,545 QV_* exports, C# GC.KeepAlive UAF hardening, Calib Batch 1+2 +43 ops and nonlinear hand-eye, scaled ShapeModel searchRadiusBase=32 drift fix, high-frag EdgesSubPix P99 -30.6% and cancellable slot wait, FindGenericShapeModel/FindNccModel QV_STATUS_TIMEOUT fix, 12MP traditional 2D speedups, embedded RuntimePrivate fallback; zero external qivision_runtime_private.dll, zero VCOMP140.dll, zero ZXing.dll, zero static GenApi/ONNX dependencies)."
+}

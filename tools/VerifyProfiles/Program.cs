@@ -1,0 +1,37 @@
+using System.Text.Json;
+using FlashMeasure.Core;
+var root=Path.GetFullPath(args.Length>0?args[0]:".");
+var output=Path.Combine(root,"artifacts","validation","profiles");Directory.CreateDirectory(output);
+if(args.Contains("--perspective-only")){await ProfilePerspectiveVerification.RunAsync(root);return;}
+using var engine=new MeasurementEngine();
+static void Require(bool value,string message){if(!value)throw new Exception(message);}
+MeasurementItem Profile(MeasurementKind kind,string name,double x1,double y1,double x2,double y2,double half)=>new(){Kind=kind,Name=name,Roi=new(){X1=x1,Y1=y1,X2=x2,Y2=y2,SearchWidth=half},SampleCount=24,MinimumSamples=12,SelectionMode="first",ProfileSigma=1,EdgeThreshold=20,EvaluateTolerance=false};
+var reference=Path.Combine(root,"samples","local-fixtures","plate-ref","reference.png");
+var profile=new MeasurementProgram{Name="真实圆孔板宽度与中心线",ReferenceImagePath=reference,Items=[Profile(MeasurementKind.EdgeWidth,"矩形平均宽度",278,565,278,630,70),Profile(MeasurementKind.CenterLine,"矩形中心线",278,565,278,630,70)]};
+var pixel=await engine.RunAsync(profile,reference);
+File.WriteAllText(Path.Combine(output,"pixel-result.json"),JsonSerializer.Serialize(pixel,ProgramStorage.JsonOptions));
+Console.WriteLine(JsonSerializer.Serialize(pixel.Items.Select(i=>new{i.Name,i.Value,i.Verdict,i.Message,Valid=i.Samples.Count,Geometry=i.Geometry}),ProgramStorage.JsonOptions));
+Require(pixel.Verdict=="OK"&&pixel.Items[0].Value is >98 and <108,"真实矩形宽度应在约103px附近且成功。");
+Require(pixel.Items[0].Samples.Count==24,"完整矩形应有24个有效卡尺。");
+Require(pixel.Items[1].Value==null&&pixel.Items[1].IsReference&&pixel.Items[1].Geometry.Count==2,"中心线须为真实参考线，不能伪造尺寸值。");
+Require(pixel.Items[1].Geometry.All(p=>Math.Abs(p.X-278.5)<3),"中心线应位于白色矩形两边之间。");
+var saved=Path.Combine(output,"profiles.fmprog");await engine.SaveProgramAsync(profile,saved);var reopened=await engine.LoadProgramAsync(saved);
+Require(reopened.Items[0].SampleCount==24&&reopened.Items[1].Kind==MeasurementKind.CenterLine,"保存重开未保留轮廓参数。");
+var world=ProgramStorage.Snapshot(profile);world.Name="非等比例世界映射核验";world.Calibration=new(){Method="affine",Unit="mm",ImageWidth=1280,ImageHeight=1024,ImagePoints=[new(0,0),new(1000,0),new(0,1000),new(1000,1000)],WorldPoints=[new(0,0),new(100,0),new(0,200),new(100,200)]};
+var converted=await engine.RunAsync(world,reference);File.WriteAllText(Path.Combine(output,"world-result.json"),JsonSerializer.Serialize(converted,ProgramStorage.JsonOptions));
+Require(converted.Verdict=="OK"&&Math.Abs(converted.Items[0].Value!.Value-pixel.Items[0].Value!.Value*.1)<1e-7,"横向宽度应按X0.1转换，不能误用Y0.2或单一任意比例。");
+var missing=new MeasurementProgram{Name="缺边拒绝",ReferenceImagePath=reference,Items=[Profile(MeasurementKind.EdgeWidth,"空白宽度",500,850,800,850,30)]};
+var failed=await engine.RunAsync(missing,reference);Require(failed.Verdict=="未测出"&&failed.Items[0].Value==null,"空白区无边缘时须明确未测出。");
+File.WriteAllText(Path.Combine(output,"missing-result.json"),JsonSerializer.Serialize(failed,ProgramStorage.JsonOptions));
+var icPin=Environment.GetEnvironmentVariable("FLASHMEASURE_IC_PIN_PATH")??Path.Combine(root,"samples","local-fixtures","leads-profile","leads.png");
+if(!File.Exists(icPin))throw new FileNotFoundException("本机验证用引脚图不存在，请放置于 samples/local-fixtures/leads-profile/ic_pin.png 或通过环境变量 FLASHMEASURE_IC_PIN_PATH 指定。",icPin);
+var pitchItem=Profile(MeasurementKind.LinearPitch,"真实引脚节距",70,50,900,50,4);pitchItem.EdgeTransition="negative";pitchItem.MinimumFeatureSpacing=5;
+var pitchProgram=new MeasurementProgram{Name="真实引脚节距",ReferenceImagePath=icPin,Items=[pitchItem]};
+var pitch=await engine.RunAsync(pitchProgram,icPin);File.WriteAllText(Path.Combine(output,"pitch-result.json"),JsonSerializer.Serialize(pitch,ProgramStorage.JsonOptions));
+Console.WriteLine(JsonSerializer.Serialize(pitch.Items.Select(i=>new{i.Name,i.Value,i.Verdict,i.Message,Intervals=i.Samples.Count}),ProgramStorage.JsonOptions));
+Require(pitch.Verdict=="OK"&&pitch.Items[0].Value is >6 and <15&&pitch.Items[0].Samples.Count>=10,"真实重复引脚应测得多个约10px节距。");
+pitchItem.EdgeTransition="all";var mixed=await engine.RunAsync(pitchProgram,icPin);Require(mixed.Verdict=="未测出"&&mixed.Items[0].Message.Contains("极性"),"混合极性不可默认为节距。");
+pitchItem.EdgeTransition="negative";pitchItem.Roi.X1=70;pitchItem.Roi.X2=79;var few=await engine.RunAsync(pitchProgram,icPin);Require(few.Verdict=="未测出","边缘不足3个时不可输出节距。");
+File.WriteAllText(Path.Combine(output,"receipt.json"),JsonSerializer.Serialize(new{PixelWidth=pixel.Items[0].Value,ValidCalipers=pixel.Items[0].Samples.Count,CenterLineReference=true,WorldWidth=converted.Items[0].Value,AnisotropicWorldConversion=true,Persistence=true,MissingEdges="未测出",Pitch=pitch.Items[0].Value,Intervals=pitch.Items[0].Samples.Count,MixedPolarityRejected=true,FewEdgesRejected=true,Inputs=new[]{reference,icPin},Scope="实际图像SDK成对边缘/单极性节距；人工世界映射只检查换算路线，不是实物标定"},ProgramStorage.JsonOptions));
+await ProfilePerspectiveVerification.RunAsync(root);
+Console.WriteLine("PROFILES_OK");

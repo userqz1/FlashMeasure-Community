@@ -1,0 +1,30 @@
+FlashMeasure (闪测工作台)
+Copyright 2026 FlashMeasure Contributors
+
+This repository contains the open-source FlashMeasure desktop metrology
+workbench and application layer, licensed under the Apache License, Version 2.0
+(see the LICENSE file in the repository root).
+
+-------------------------------------------------------------------------------
+PROPRIETARY RUNTIME DEPENDENCY NOTICE (OPEN-CORE BOUNDARY)
+-------------------------------------------------------------------------------
+
+FlashMeasure dynamically binds at build/runtime to the closed-source commercial
+QiVision SDK (QiVision.dll, qivision_c.dll, QiVision.Native.dll).
+
+- The QiVision SDK source code and binary runtime DLLs are NOT distributed in
+  this Git repository and are NOT covered by the Apache-2.0 license.
+- Use, evaluation, and redistribution of QiVision SDK binaries are governed
+  exclusively by the QiVision Commercial Software License Agreement located at:
+  .sdk/qivision/QiVision-LICENSE.txt
+- Third-party license notices applicable to QiVision SDK components are stored
+  under .sdk/qivision/.
+
+-------------------------------------------------------------------------------
+REDISTRIBUTABLE SAMPLE ASSETS
+-------------------------------------------------------------------------------
+
+- samples/bearing/: Real roller bearing photograph dedicated under CC0 1.0
+  Universal (see samples/bearing/PROVENANCE.md).
+- samples/stamped-part/: QiVision-owned stamped-part photographs cleared for
+  redistribution (see samples/stamped-part/PROVENANCE.md).

@@ -1,0 +1,37 @@
+{
+  "component": "pocketfft",
+  "version": "cpp-c90e55b3",
+  "tag": null,
+  "upstreamCommit": "c90e55b3d529f8efa40ed01a20de22405f45fc65",
+  "upstreamBranch": "cpp",
+  "upstreamCommitDate": "2026-06-30T11:37:42Z",
+  "upstream": "https://github.com/mreineck/pocketfft",
+  "archive": "https://raw.githubusercontent.com/mreineck/pocketfft/c90e55b3d529f8efa40ed01a20de22405f45fc65/",
+  "license": "BSD-3-Clause",
+  "licenseSha256": "A85CA13FDF90160B64A0698215868C13B74D835AD0A4E2BA44713B8C5058A056",
+  "vendoredFiles": [
+    {
+      "file": "pocketfft_hdronly.h",
+      "bytes": 120735,
+      "sha256": "3E9A05318D8E3B1446BDA1C4617E6A103CDD23599AE0A776A92A6E8800E92FDC"
+    },
+    {
+      "file": "LICENSE.md",
+      "bytes": 1498,
+      "sha256": "A85CA13FDF90160B64A0698215868C13B74D835AD0A4E2BA44713B8C5058A056"
+    }
+  ],
+  "vendoredScope": [
+    "pocketfft_hdronly.h, the single header-only C++ implementation",
+    "LICENSE.md"
+  ],
+  "localPatches": [],
+  "excludedScope": [
+    "README.md",
+    "meson.build",
+    "pocketfft_demo.cc"
+  ],
+  "buildPolicy": "Header-only, included only from src/Fourier/FourierTransformKernel.cpp. No PocketFFT type, macro or header appears in any public QiVision header, in the C ABI, or in the installed tree; the frequency-domain operators exchange QImage and Catalog-registered strings only. No network acquisition at build time.",
+  "selection": "Selected over FFTW because FFTW is GPL and a commercial QiVision release would require a paid MIT licence. PocketFFT is BSD-3-Clause, is the implementation backing numpy.fft and scipy.fft, and is arbitrary-size mixed-radix (radix 2/3/4/5/7/11 plus Bluestein for general sizes), providing exact arbitrary-size DFT support on non-power-of-two images. Header-only keeps the vendored surface to one file.",
+  "verification": "Byte counts of both downloaded files match the sizes reported by the GitHub tree API for the pinned commit (120735 and 1498). SHA-256 recorded above; scripts/check_third_party_pins.py re-verifies them."
+}

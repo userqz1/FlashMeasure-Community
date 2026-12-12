@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>FlashMeasure.Verification</AssemblyName>
+    <RootNamespace>FlashMeasure.App</RootNamespace>
+    <NuGetAudit>false</NuGetAudit>
+    <DefineConstants>$(DefineConstants);INCLUDE_VERIFICATION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="../../src/FlashMeasure.App/App.xaml" Link="App.xaml" />
+    <Page Include="../../src/FlashMeasure.App/**/*.xaml"
+          Exclude="../../src/FlashMeasure.App/App.xaml;../../src/FlashMeasure.App/obj/**;../../src/FlashMeasure.App/bin/**"
+          Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../src/FlashMeasure.App/**/*.cs"
+             Exclude="../../src/FlashMeasure.App/App.xaml.cs;../../src/FlashMeasure.App/obj/**;../../src/FlashMeasure.App/bin/**"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Resource Include="../../src/FlashMeasure.App/Assets/app.ico" Link="Assets/app.ico" />
+    <Resource Include="../../src/FlashMeasure.App/Assets/logo_256.png" Link="Assets/logo_256.png" />
+    <ProjectReference Include="../../src/FlashMeasure.Core/FlashMeasure.Core.csproj" />
+    <Reference Include="QiVision.Native"><HintPath>../../.sdk/qivision/QiVision.Native.dll</HintPath><Private>true</Private></Reference>
+    <Content Include="../../.sdk/qivision/*.txt" Link="licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../.sdk/qivision/*.pdf" Link="licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../.sdk/qivision/sdk.lock.json" Link="sdk.lock.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../locales/**" Link="locales/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../samples/local-fixtures/**" Condition="Exists('../../samples/local-fixtures')" Link="samples/local-fixtures/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../samples/stamped-part/**" Link="samples/stamped-part/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

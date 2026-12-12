@@ -1,0 +1,219 @@
+# QiVision Third-Party Licenses & Notices
+
+QiVision (`Qi::Vision`) is its own work; this file records the third-party
+components QiVision **bundles or links**, by build configuration, and their
+license obligations. It is the compliance record that ships with a QiVision SDK
+release. Attribution lives here and in the release's `LICENSE`/compliance docs —
+it is **not** advertised in user tutorials or marketing.
+
+What actually ships depends on the build options. The **default core SDK** uses the core components below. Optional modules add their engines
+only when explicitly enabled, and then this file's corresponding section — plus
+the dependency's own full license text — must ship with that package.
+
+When a dependency's license requires it (Apache-2.0, MIT, BSD), the dependency's
+**full `LICENSE` text** ships alongside its binary/source in the package; the
+entries below identify each component, its SPDX license, and the attribution to
+retain.
+
+---
+
+## Always present — core SDK
+
+### PocketFFT
+- Upstream: https://github.com/mreineck/pocketfft, pinned to commit
+  `c90e55b3d529f8efa40ed01a20de22405f45fc65`.
+- Used for: the private arbitrary-size Fourier transform kernel. No PocketFFT
+  type or header is exposed through the C++, C, Python or C# public surface.
+- License: **BSD-3-Clause** (`SPDX: BSD-3-Clause`).
+- Obligation: retain the complete BSD-3-Clause license. Every SDK installation
+  carries `LICENSE.md` and `QIVISION_METADATA.json` under
+  `share/QiVision/licenses/pocketfft`; the vendored header itself is not
+  installed.
+
+### PCRE2
+- Upstream: https://github.com/PCRE2Project/pcre2, pinned to **10.49**.
+- Used for: private 8-bit Unicode regular expressions in tuple operators.
+- License: **BSD-3-Clause WITH PCRE2-exception**. The SDK includes the upstream
+  license, copying notice and author list under `share/QiVision/licenses/pcre2`.
+- Distribution: the static SDK installs the linked archive under `lib/qivision`.
+  PCRE2 headers are private to the build.
+
+### stb_image / stb_image_write / stb_truetype
+- Upstream: https://github.com/nothings/stb (single-file public-domain libraries)
+- Used for: core image file decode/encode (PNG/JPG/BMP/…) and headless TrueType
+  glyph rasterization (`stb_truetype.h`). The optional acquisition backend also
+  uses the pinned codecs listed below.
+- License: **Public Domain (Unlicense) OR MIT** (dual; `SPDX: Unlicense OR MIT`).
+- Copyright: © Sean Barrett and contributors.
+- Obligation: none required under the public-domain option; the MIT copyright is
+  retained in `third_party/stb/` alongside `QIVISION_METADATA.json`.
+
+### TweetNaCl
+- Upstream: https://tweetnacl.cr.yp.to/, version **20140427**.
+- Used for: private offline Ed25519 license-signature verification
+  (`crypto_sign_open`) in `src/Core/LicenseSignature.cpp`. No TweetNaCl header
+  or symbol is exposed in public headers, and `randombytes` is macro-prefixed
+  privately to avoid symbol clashes with downstream `libsodium` builds.
+- License: **Public Domain** (`SPDX: LicenseRef-Public-Domain`).
+- Authors: Daniel J. Bernstein, Bernard van Gastel, Wesley Janssen, Tanja Lange,
+  Peter Schwabe, and Sjaak Smetsers.
+- Obligation: none required under public domain; exact file pins are retained in
+  `third_party/tweetnacl/QIVISION_METADATA.json`.
+
+## Optional — native acquisition (`QIVISION_BUILD_GENTL_BACKEND=ON`)
+
+These private decoders are compiled from pinned source archives, without runtime
+codec discovery or production-build downloads. Full notices and acquisition
+identities are retained under `third_party/acquisition-codecs`. Native candidate
+validation does not establish release-package or patent clearance.
+
+| Component | Version | License / retained notices | Use |
+| --- | --- | --- | --- |
+| LibTIFF | 4.7.2 | libtiff, `tiff-4.7.2/LICENSE.md` | TIFF strips, tiles and typed samples |
+| zlib | 1.3.2 | Zlib, `zlib-1.3.2/LICENSE` | TIFF/PSD decompression |
+| libjpeg-turbo | 3.1.3 | IJG, BSD-3-Clause and Zlib; full `LICENSE.md` and `README.ijg` | TIFF JPEG compression |
+| OpenJPEG | 2.5.4 | BSD-2-Clause, `openjpeg-2.5.4/LICENSE` | JPEG2000 components; documented upstream security patch |
+| OpenH264 | 2.6.0 | BSD-2-Clause, `openh264-2.6.0-qivision-decoder/LICENSE` | Source-built H.264 decoder; no Cisco-provided binary |
+| SVT-JPEG-XS | 0.9.0 | BSD-2-Clause-Patent plus inherited AOM license/patent notices | Synchronous JPEG XS components |
+| JM reference decoder | 19.0, pinned official archive | Complete ISO/IEC and ITU notices; no patent grant | Explicit private high-profile H264 native/RGB16 path |
+
+Test-only JPEG XS encoder/decoder sources and cpuinfo/clog retain their own
+licenses in the same directory. They are independent fixture tools, are excluded
+from the default build, and are not linked into the SDK. See
+`QIVISION_METADATA.json` and per-dependency source contracts for exact identities,
+file selection, modifications and notice paths. Future SDK packaging must carry
+all applicable complete licenses and notices; this native batch adds no package.
+
+### EMVA GenICam / GenApi 3.5.1 runtime (`QIVISION_BUILD_GENTL_BACKEND=ON` with `QIVISION_GENAPI_ROOT`)
+- Upstream: EMVA GenICam reference implementation **v3.5.1** (`Win64_x64` VC142 runtime).
+- Used for: optional dynamic camera-configuration plugin `qivision_acq_gentl.dll`
+  loaded on demand via `LoadLibrary`/`dlopen`. Neither `QiVision` nor `qivision_c`
+  statically links GenApi, GCBase, or any GenICam runtime DLL.
+- Shipped runtime DLLs (when `-EnableGenTL` / `qivision_acq_gentl` is enabled):
+  `GenApi_MD_VC142_v3_5.dll`, `GCBase_MD_VC142_v3_5.dll`,
+  `MathParser_MD_VC142_v3_5.dll`, `NodeMapData_MD_VC142_v3_5.dll`,
+  `XmlParser_MD_VC142_v3_5.dll`, `Log_MD_VC142_v3_5.dll`, and
+  `log4cpp_MD_VC142_v3_5.dll`.
+- License (GenICam runtime & bundled subcomponents): EMVA GenICam Runtime
+  License (BSD-style redistribution without modification) plus embedded
+  permissive third-party notices (`Expat`, `GenX`, `Mathparser`, `miniz`,
+  `PCRE2`, `regexp`, `xxhash`, `zlib`).
+- Obligation: retain `License_ReadMe.txt`, `GenICam_License.pdf`, and the full
+  `licenses/` directory installed under `share/QiVision/licenses/genapi/`.
+
+### log4cpp (`log4cpp_MD_VC142_v3_5.dll` — bundled by EMVA GenICam 3.5.1 runtime)
+- Upstream: https://log4cpp.sourceforge.net/ (distributed as part of the official
+  EMVA GenICam 3.5.1 runtime package).
+- Used for: logging dependency dynamically loaded by EMVA GenICam runtime DLLs
+  behind the optional `qivision_acq_gentl.dll` plugin. QiVision does not link
+  `log4cpp` statically or directly into `QiVision` or `qivision_c`.
+- License: **LGPL-2.1-or-later** (`SPDX: LGPL-2.1-or-later`).
+- Obligation & dynamic-linking notice: `log4cpp_MD_VC142_v3_5.dll` is shipped
+  solely as a separate unmodified dynamic library alongside the GenICam 3.5.1
+  runtime DLLs. In compliance with LGPL-2.1, licensees may replace
+  `log4cpp_MD_VC142_v3_5.dll` with a binary-compatible modified version for their
+  own use, and reverse engineering solely for debugging such modifications to
+  `log4cpp` is permitted to the extent required by LGPL-2.1. Complete GenICam
+  runtime notices travel in `share/QiVision/licenses/genapi/`; upstream `log4cpp`
+  source is available from the upstream project URL above and from the EMVA
+  GenICam 3.5.1 development distribution.
+
+## Python wheel — declared runtime dependency (not bundled)
+
+### NumPy
+- Upstream: https://numpy.org
+- Used for: array interchange in the Python bindings (`numpy>=1.20`). Installed by
+  `pip` as a normal dependency; **not** vendored into the wheel.
+- License: **BSD-3-Clause** (`SPDX: BSD-3-Clause`).
+- Copyright: © NumPy Developers.
+- Obligation: standard BSD attribution; satisfied by NumPy's own distribution.
+
+## Optional — Barcode module (`QIVISION_BUILD_BARCODE=ON`)
+
+### ZXing-cpp
+- Upstream: https://github.com/zxing-cpp/zxing-cpp, pinned to **v2.2.1**
+  (`99a83b3`). The official codeload archive SHA256 is
+  `71D9288F0637D321EE6823D8C27E684E9A00D4FFB92F18AFF95FB5342CB6521D`;
+  complete acquisition metadata is installed from
+  `third_party/zxing-cpp/QIVISION_METADATA.json`.
+- Used for: 1D/2D barcode decoding behind `Qi::Vision::Barcode` (adapter; no ZXing
+  type is exposed in the public API).
+- License: **Apache-2.0** (`SPDX: Apache-2.0`).
+- Copyright: © the ZXing-cpp authors.
+- Obligation: retain the Apache-2.0 license + any upstream `NOTICE`; ship ZXing's
+  `LICENSE` with a barcode-enabled package.
+- Distribution: the verified readers-only source is vendored at
+  `third_party/zxing-cpp`; `QIVISION_ZXING_ROOT` can point development comparison
+  builds at another verified local tree. Production configure/build never
+  downloads it. A Barcode-on install carries the decoder library/config,
+  license and audit metadata in the same prefix, so customers do not install or
+  fetch ZXing separately.
+- Local patch: `core/src/oned/ODITFReader.cpp` lowers the upstream hard-coded
+  minimum from six to four digits for audited industrial ITF symbols. The patch
+  is recorded in `QIVISION_METADATA.json`; copyright and Apache-2.0 terms are
+  unchanged.
+
+## Optional — DNN / OCR modules (`QIVISION_BUILD_DNN=ON` or `QIVISION_BUILD_OCR=ON`)
+
+### ONNXRuntime
+- Upstream: https://github.com/microsoft/onnxruntime (provided by the integrator;
+  **not** bundled in the core package).
+- Used for: neural-network inference behind the internal `Inference` adapter /
+  `Qi::Vision::DNN` / `Qi::Vision::OCR` (no `Ort::` type is exposed in the public
+  API).
+- License: **MIT** (`SPDX: MIT`).
+- Copyright: © Microsoft Corporation.
+- Obligation: retain the MIT copyright + permission notice and applicable
+  third-party notices. A DNN-enabled Python wheel bundles `onnxruntime.dll` next
+  to `qivision_c.dll` and carries the upstream `LICENSE` and
+  `ThirdPartyNotices.txt` as `qivision/_licenses/onnxruntime-LICENSE` and
+  `qivision/_licenses/onnxruntime-ThirdPartyNotices.txt`; the default lightweight
+  wheel bundles none of these optional files.
+
+### PaddleOCR (PP-OCRv5) — recognition pipeline & optional model pack
+- Upstream: https://github.com/PaddlePaddle/PaddleOCR
+- Used for: optional neural text detection, 0/180-degree orientation
+  classification, and recognition (`detection.onnx`, `orientation.onnx`,
+  `recognition.onnx`, `ppocrv5_dict.txt`, `manifest.json`). Installed under
+  `share/QiVision/models/ocr/pp-ocrv5-mobile-cpu/` only when
+  `QIVISION_INSTALL_OCR_MODEL_PACK=ON` / `-FullSuite` is selected — not bundled
+  in the default core SDK.
+- License: **Apache-2.0** (`SPDX: Apache-2.0`). © PaddlePaddle Authors.
+- Obligation: retain the full Apache-2.0 license (`LICENSE-PaddleOCR.txt`) and
+  `MODEL_CARD.md` inside the `pp-ocrv5-mobile-cpu` model pack directory whenever
+  the OCR model pack is distributed. Attribution travels with the model pack,
+  not the core SDK.
+
+---
+
+## Test-only calibration photographs
+
+### OpenCV chessboard sample images
+- Upstream: https://github.com/opencv/opencv at commit
+  `6e82dddfb565ac45828a6f3accccbaf1a1ac4fdf`.
+- Used for: real-image calibration acceptance only; not installed or included in
+  customer SDK packages.
+- License: **Apache-2.0** (`SPDX: Apache-2.0`).
+- Files, exact hashes, and the full upstream license are retained under
+  `tests/data/calibration/opencv-chessboard/`.
+
+## Maintenance
+
+- Update this file when a dependency is added, removed, or version-bumped.
+- Ship the relevant sections (plus each dependency's full `LICENSE`) **only with the
+  package configuration that includes that dependency** — a core-form release ships
+  only the stb_image entry.
+- Architecture rule (enforced by `scripts/check_architecture.ps1`): the public
+  `Barcode/` and `OCR/` headers must not name a third-party type (`ZXing`, `Ort::`,
+  `onnxruntime`) in non-comment code — the engines stay behind the adapter.
+
+See also: `docs/OCR_BARCODE_ARCHITECTURE_CARD.md`,
+`docs/COMMERCIAL_DISTRIBUTION_CARD.md`.
+
+JM19 is additionally used through an owned memory/session adapter. Original
+ISO/IEC and ITU notices and contributor headers are retained; these notices do
+not grant patent rights. The owner approved the dependency lineage for this
+native candidate, with commercial patent obligations assessed separately.
+The ordinary OpenH264 path remains in use. No reference encoder or decoder CLI
+is invoked by the SDK. Full notices are under
+`third_party/acquisition-codecs/jm19.0-qivision-native`.

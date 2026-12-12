@@ -1,0 +1,78 @@
+{
+  "schema": "flashmeasure.sample.v1",
+  "description": "QiVision-owned real stamped-part captures supplied with pinned SDK",
+  "redistribution": "Commercial redistribution cleared by installed SDK examples/data/matching/NOTICE.md. Keep PROVENANCE.md with images.",
+  "reference": "reference.png",
+  "retest": "rotated-known.png",
+  "actualRepositioned": "scene.png",
+  "failure": "no-workpiece.png",
+  "width": 268,
+  "height": 132,
+  "source": "QiVision SDK 2.2.0 / examples/data/matching/stamped-part-template.png",
+  "sourceSha256": "c06404142723c8be08086eda202bb20473e6ef6964fec8ca3d100d73a781931e",
+  "sceneSha256": "b8a2d9b9e7512b2244ccf33634baad72c9de03bd91b0976b722dbc439e08db8c",
+  "transform": {
+    "type": "rigid",
+    "angleDegreesImageClockwise": 15,
+    "referenceOriginX": 132.5,
+    "referenceOriginY": 66.5,
+    "targetOriginX": 328.0,
+    "targetOriginY": 242.0,
+    "interpolation": "bicubic",
+    "note": "Image resampling retest only; scene.png is an independent real camera image."
+  },
+  "suggestedTemplate": {
+    "x": 25,
+    "y": 28,
+    "width": 215,
+    "height": 77
+  },
+  "features": [
+    {
+      "name": "圆孔 1",
+      "kind": "Circle",
+      "centerX": 64,
+      "centerY": 77,
+      "radius": 7.5,
+      "searchHalfWidth": 4,
+      "knownRetestCenterX": 259.11648092562234,
+      "knownRetestCenterY": 234.41311658651256
+    },
+    {
+      "name": "圆孔 2",
+      "kind": "Circle",
+      "centerX": 98,
+      "centerY": 57,
+      "radius": 7,
+      "searchHalfWidth": 4,
+      "knownRetestCenterX": 297.13433992150107,
+      "knownRetestCenterY": 223.8944475942169
+    },
+    {
+      "name": "上边",
+      "kind": "Line",
+      "x1": 45,
+      "y1": 35,
+      "x2": 214,
+      "y2": 35,
+      "searchHalfWidth": 8
+    },
+    {
+      "name": "下边",
+      "kind": "Line",
+      "x1": 45,
+      "y1": 98,
+      "x2": 213,
+      "y2": 98,
+      "searchHalfWidth": 8
+    },
+    {
+      "name": "孔中心距",
+      "kind": "Distance",
+      "from": "圆孔 1",
+      "to": "圆孔 2",
+      "mode": "center-to-center"
+    }
+  ],
+  "units": "px; no actual metrology calibration provided."
+}

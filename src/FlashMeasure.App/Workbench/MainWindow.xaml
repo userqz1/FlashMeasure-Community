@@ -1,0 +1,1618 @@
+<Window x:Class="FlashMeasure.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:FlashMeasure.App.Controls"
+        Title="闪测工作台" Width="1260" Height="780" MinWidth="1140" MinHeight="540"
+        AllowDrop="True" PreviewDragOver="Window_DragOver" PreviewDragLeave="Window_DragLeave" Drop="Window_Drop"
+        WindowStartupLocation="CenterScreen" Closing="Window_Closing" PreviewKeyDown="Window_KeyDown">
+ <Window.Resources>
+  <!-- instrument 4-Column Flat Borderless Tool Icon Tile -->
+  <Style x:Key="ImToolTile" TargetType="Button">
+   <Setter Property="Margin" Value="1,2"/>
+   <Setter Property="Padding" Value="2,5,2,4"/>
+   <Setter Property="MinHeight" Value="54"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Bd" Property="Background" Value="#E3F0FC"/>
+        <Setter TargetName="Bd" Property="BorderBrush" Value="#6BA4DD"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="Bd" Property="Background" Value="#CBE2FA"/>
+        <Setter TargetName="Bd" Property="BorderBrush" Value="#2C7FD0"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- instrument Flat ToggleButton (Top & Bottom Icon Bars) -->
+  <Style x:Key="FlatToolbarToggle" TargetType="ToggleButton">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="5,3"/>
+   <Setter Property="Margin" Value="1,0"/>
+   <Setter Property="FontSize" Value="11"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ToggleButton">
+      <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="2" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ButtonBgHover}"/>
+        <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+       </Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Bd" Property="Background" Value="#D2E6FA"/>
+        <Setter TargetName="Bd" Property="BorderBrush" Value="#2C7FD0"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- instrument layout spec Compact Pill Toggle Switch (手动测量 / 连续添加) -->
+  <Style x:Key="ImPillSwitch" TargetType="ToggleButton">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Width" Value="36"/>
+   <Setter Property="Height" Value="18"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ToggleButton">
+      <Border x:Name="Track" Background="#5A6370" CornerRadius="9" BorderBrush="#464E59" BorderThickness="1">
+       <Border x:Name="Knob" Width="14" Height="14" CornerRadius="7" Background="White" HorizontalAlignment="Left" Margin="1.5,0"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Track" Property="Background" Value="#2A84D6"/>
+        <Setter TargetName="Track" Property="BorderBrush" Value="#1E66AA"/>
+        <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Track" Property="Opacity" Value="0.45"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Compact Classic Instrument Chip Button (Right Panel Parameter View) -->
+  <Style x:Key="PanelChipBtn" TargetType="Button">
+   <Setter Property="Background" Value="#EDF0F4"/>
+   <Setter Property="Foreground" Value="#1E293B"/>
+   <Setter Property="BorderBrush" Value="#B9C3CF"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="7,3"/>
+   <Setter Property="Margin" Value="0,0,4,4"/>
+   <Setter Property="FontSize" Value="11"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <Style x:Key="PanelChipToggle" TargetType="ToggleButton">
+   <Setter Property="Background" Value="#EDF0F4"/>
+   <Setter Property="Foreground" Value="#1E293B"/>
+   <Setter Property="BorderBrush" Value="#B9C3CF"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="7,3"/>
+   <Setter Property="Margin" Value="0,0,4,4"/>
+   <Setter Property="FontSize" Value="11"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ToggleButton">
+      <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+       </Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Bd" Property="Background" Value="#2C7FD0"/>
+        <Setter TargetName="Bd" Property="BorderBrush" Value="#1E62A8"/>
+        <Setter Property="Foreground" Value="White"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Compact dark tab toggle for the 3-mode optical stage bar (Photo / DXF / Template) -->
+  <Style x:Key="StageViewTab" TargetType="ToggleButton">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="#A5B4C7"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0,0,0,2"/>
+   <Setter Property="Padding" Value="10,4"/>
+   <Setter Property="Margin" Value="0,0,2,0"/>
+   <Setter Property="FontSize" Value="11"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ToggleButton">
+      <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Bd" Property="Background" Value="#202938"/>
+        <Setter Property="Foreground" Value="#E2E8F0"/>
+       </Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Bd" Property="Background" Value="#1E293B"/>
+        <Setter TargetName="Bd" Property="BorderBrush" Value="#38BDF8"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- instrument Right-Edge Color-Tinted Vertical Tab Style (Manual Page 4-24) -->
+  <Style x:Key="RightVerticalTab" TargetType="TabItem">
+   <Setter Property="Background" Value="#E5E8EE"/>
+   <Setter Property="Foreground" Value="#3E4958"/>
+   <Setter Property="FontSize" Value="10.2"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="TabItem">
+      <Border x:Name="TabBd" Background="{TemplateBinding Background}" BorderBrush="#B8C1CC" BorderThickness="1,1,1,1" Margin="0,0,0,1.5" Padding="3,4" CornerRadius="0,3,3,0" Width="25">
+       <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsSelected" Value="True">
+        <Setter TargetName="TabBd" Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, FallbackValue=#FFFFFF}"/>
+        <Setter TargetName="TabBd" Property="BorderBrush" Value="#7A899B"/>
+        <Setter TargetName="TabBd" Property="BorderThickness" Value="0,1,1,1"/>
+        <Setter TargetName="TabBd" Property="Margin" Value="-1,0,0,1.5"/>
+        <Setter Property="Foreground" Value="#123F73"/>
+       </Trigger>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="TabBd" Property="BorderBrush" Value="#2C7FD0"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- instrument Blue Action Strip Button (坐标系设定 / 公差设定 / 概括编辑) -->
+  <Style x:Key="ImBlueStripBtn" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+   <Setter Property="Padding" Value="5,6"/>
+   <Setter Property="Margin" Value="2"/>
+   <Setter Property="FontSize" Value="11"/>
+  </Style>
+
+  <!-- instrument Category Divider Header (Manual Page 4-24 subtle underlined label) -->
+  <Style x:Key="GroupHeader" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#3C5470"/>
+   <Setter Property="FontSize" Value="10.5"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Margin" Value="2,2,0,1"/>
+  </Style>
+
+  <Style x:Key="ImSectionBar" TargetType="Border">
+   <Setter Property="BorderBrush" Value="#CDD7E2"/>
+   <Setter Property="BorderThickness" Value="0,0,0,1"/>
+   <Setter Property="Margin" Value="3,6,3,3"/>
+   <Setter Property="Padding" Value="1,0,0,2"/>
+  </Style>
+
+  <Style x:Key="ParamCard" TargetType="Border">
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="BorderBrush" Value="#CFD7E0"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="CornerRadius" Value="2"/>
+   <Setter Property="Padding" Value="8,7"/>
+   <Setter Property="Margin" Value="0,0,0,6"/>
+  </Style>
+
+  <!-- OLED Result ListBox Item Style -->
+  <Style x:Key="OledListItem" TargetType="ListBoxItem">
+   <Setter Property="Padding" Value="0"/>
+   <Setter Property="Margin" Value="0"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Setter Property="Background" Value="#101317"/>
+   <Setter Property="BorderBrush" Value="#262B33"/>
+   <Setter Property="BorderThickness" Value="0,0,0,1"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ListBoxItem">
+      <Border x:Name="RowBd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+       <ContentPresenter/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="RowBd" Property="Background" Value="#192029"/>
+       </Trigger>
+       <Trigger Property="IsSelected" Value="True">
+        <Setter TargetName="RowBd" Property="Background" Value="#162A40"/>
+        <Setter TargetName="RowBd" Property="BorderBrush" Value="#2C8CE0"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+
+ <Grid Background="{DynamicResource WindowBg}">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="*"/>
+   <RowDefinition Height="24"/>
+  </Grid.RowDefinitions>
+
+  <!-- 1. Main Split Workspace (1-to-1 instrument layout spec, 6-2, 8-2: Top Toolbar ONLY spans Left Viewport; Right Mode Header sits flush at top!) -->
+  <Grid Grid.Row="0" Margin="3,3,3,1">
+   <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="*"/>
+    <ColumnDefinition Width="396"/>
+   </Grid.ColumnDefinitions>
+
+   <!-- LEFT: instrument Upper Toolbar + Full-Height Optical Viewport + Lower Hardware/Utility Bar + Collapsible Table -->
+   <Grid Grid.Column="0" Margin="0,0,3,0">
+    <Grid.RowDefinitions>
+     <RowDefinition Height="32"/>
+     <RowDefinition Height="*"/>
+     <RowDefinition Height="28"/>
+     <RowDefinition x:Name="BottomResultsRow" Height="0"/>
+    </Grid.RowDefinitions>
+
+    <!-- instrument layout spec Compact Upper Toolbar (Left: Menu+File | Right: Zoom+Edit+Display+Loupe) -->
+    <Border Grid.Row="0" Background="{DynamicResource ToolbarBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="1,1,1,0" Padding="3,0">
+     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+     <DockPanel LastChildFill="False">
+      <!-- Left: instrument workbench Hierarchical Menu(M) + File/Report Icons -->
+      <Menu Background="Transparent" VerticalAlignment="Center" DockPanel.Dock="Left" Margin="0,0,1,0">
+       <MenuItem x:Name="MainDropMenu" Header="☰ 菜单(M)" Padding="4,3" FontSize="11.2" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}">
+        <MenuItem x:Name="MenuNewProgram" Header="新建 (Ctrl+N)" Click="New_Click"/>
+        <MenuItem Header="打开">
+         <MenuItem x:Name="MenuOpenProgram" Header="测量设定数据 / 整合方案… (Ctrl+O)" Click="Open_Click"/>
+         <MenuItem x:Name="MenuOpenQrProgram" Header="读取报告二维码打开程序…" Click="OpenQrProgram_Click"/>
+         <MenuItem x:Name="MenuImportImage" Header="导入工件图像…" Click="Image_Click"/>
+         <MenuItem Header="批量检图（连续检测多张待测图）…" Click="BatchInspect_Click"/>
+         <Separator/>
+         <MenuItem x:Name="MenuLoadDemo" Header="载入工件示例…" Click="Demo_Click"/>
+        </MenuItem>
+        <MenuItem x:Name="MenuOverwriteSave" Header="覆盖保存 (Ctrl+S)" Click="Save_Click"/>
+        <MenuItem Header="另存为">
+         <MenuItem x:Name="MenuSaveAsProg" Header="测量设定数据另存为…" Click="Save_Click"/>
+         <MenuItem Header="单品报告 (HTML · Excel · XPS)…" Click="SingleReport_Click"/>
+         <MenuItem Header="导出本次 CSV…" Click="Export_Click"/>
+         <MenuItem Header="保存带标注预览图像 PNG…" Click="ExportAnnotatedImage_Click"/>
+         <MenuItem Header="DXF 导出（实测轮廓）…" Click="ExportDxf_Click"/>
+        </MenuItem>
+        <MenuItem Header="打印">
+         <MenuItem Header="预览 / 打印单品报告 (PDF / XPS)…" Click="SingleReport_Click"/>
+        </MenuItem>
+        <Separator/>
+        <MenuItem Header="设定">
+         <MenuItem x:Name="MenuDatumSettings" Header="基准坐标系设定…" Click="DatumSettings_Click"/>
+         <MenuItem x:Name="MenuTemplateSettings" Header="定位模板设置（注册图样 / 搜索参数 / DXF）…" Click="TemplateSettings_Click"/>
+         <MenuItem x:Name="MenuRunPatternSearch" Header="执行图样搜索（当前图）" Click="RunPatternSearch_Click"/>
+         <MenuItem x:Name="MenuVerifyTemplateImage" Header="换图验证定位（主工作台）…" Click="VerifyTemplateImage_Click"/>
+         <MenuItem x:Name="MenuModelRecognition" Header="多模板自动型号识别 (.fmrec)…" Click="ModelRecognition_Click"/>
+         <Separator/>
+         <MenuItem x:Name="MenuBatchTolerance" Header="公差批量设定…" Click="BatchTolerance_Click"/>
+         <MenuItem x:Name="MenuToleranceTable" Header="公差标准管理（ISO 2768 / ISO 286 / ISO 965）…" Click="ToleranceTable_Click"/>
+         <MenuItem x:Name="MenuOverviewEdit" Header="一览编辑 / 顺序更换（概括编辑）…" Click="OverviewEdit_Click"/>
+         <Separator/>
+         <MenuItem x:Name="MenuCalibration" Header="标定 / 世界坐标…" Click="Calibration_Click"/>
+         <MenuItem x:Name="MenuCadImport" Header="CAD（DXF）图纸导入与叠加…" Click="CadImport_Click"/>
+         <MenuItem x:Name="MenuLibrary" Header="测量 / 辅助工具库…" Click="Library_Click"/>
+         <MenuItem x:Name="MenuFormula" Header="运算公式工具…" Click="Formula_Click"/>
+         <MenuItem Header="真圆度极坐标放大图…" Click="RoundnessPolar_Click"/>
+         <Separator/>
+         <MenuItem Header="查看测量记录…" Click="History_Click"/>
+         <MenuItem Header="项目逐段明细…" Click="MeasurementDetails_Click"/>
+         <Separator/>
+         <MenuItem x:Name="MenuHwConfig" Header="硬件设备与驱动接口配置…" Click="HwConfig_Click"/>
+         <MenuItem x:Name="MenuCommConfig" Header="工业通信与 PLC / MES 接口…" Click="CommConfig_Click"/>
+         <MenuItem x:Name="LanguageMenu" Header="界面语言 (Language)"/>
+        </MenuItem>
+        <MenuItem x:Name="MenuEditRoot" Header="编辑">
+         <MenuItem Header="还原 / 撤销 (Ctrl+Z)" Click="Undo_Click"/>
+         <MenuItem Header="重做 (Ctrl+Y)" Click="Redo_Click"/>
+         <Separator/>
+         <MenuItem Header="复制项目 (Ctrl+C)" Click="CopyItem_Click"/>
+         <MenuItem Header="粘贴项目 (Ctrl+V)" Click="PasteItem_Click"/>
+         <MenuItem Header="创建副本 (Ctrl+D)" Click="Duplicate_Click"/>
+         <Separator/>
+         <MenuItem Header="基点阵列复制 (X/Y)…" Click="ArrayCopyLinear_Click"/>
+         <MenuItem Header="旋转阵列复制 (极坐标)…" Click="ArrayCopyPolar_Click"/>
+         <MenuItem Header="水平 / 垂直翻转复制…" Click="ArrayCopyMirror_Click"/>
+         <MenuItem Header="放大 / 缩小检测区域…" Click="ScaleRoi_Click"/>
+         <Separator/>
+         <MenuItem Header="测量诊断（重复性与稳定性评估）…" Click="MeasurementDiagnostic_Click"/>
+         <Separator/>
+         <MenuItem Header="删除选中项目 (Del)" Click="Delete_Click"/>
+        </MenuItem>
+        <MenuItem Header="显示">
+         <MenuItem Header="整体匹配显示 (Home)" Click="Fit_Click"/>
+         <MenuItem Header="放大画面" Click="ZoomIn_Click"/>
+         <MenuItem Header="缩小画面" Click="ZoomOut_Click"/>
+         <Separator/>
+         <MenuItem x:Name="MenuShowMagnifier" Header="实时光学放大镜 4×" IsCheckable="True" Click="ToggleMagnifierMenu_Click"/>
+         <MenuItem x:Name="MenuShowGrid" Header="网格显示" IsCheckable="True" Click="ToggleGrid_Click"/>
+         <MenuItem x:Name="MenuShowCalipers" Header="显示卡尺框" IsCheckable="True" Click="ToggleCalipers_Click"/>
+         <MenuItem x:Name="MenuShowTemplateContours" Header="显示匹配模板轮廓" IsCheckable="True" Click="ToggleTemplateContours_Click"/>
+         <MenuItem x:Name="MenuShowCad" Header="显示 CAD (DXF) 线框" IsCheckable="True" IsChecked="True" Click="ToggleCadOverlay_Click"/>
+         <MenuItem x:Name="MenuShowSaturated" Header="饱和像素高亮显示" IsCheckable="True" Click="ToggleSaturated_Click"/>
+         <MenuItem x:Name="MenuShowGuide" Header="显示定位指南" IsCheckable="True" Click="TogglePositioningGuide_Click"/>
+         <Separator/>
+         <MenuItem x:Name="MenuLayerManager" Header="图层管理（分组与显隐）…" Click="LayerManager_Click"/>
+         <MenuItem Header="重置所有标注框位置" Click="ResetLabels_Click"/>
+        </MenuItem>
+        <MenuItem x:Name="MenuAnnotationsRoot" Header="批注、标记">
+         <MenuItem Header="画布批注与标记编辑…" Click="AnnotationEditor_Click"/>
+        </MenuItem>
+        <MenuItem Header="照明、相机、平台控制">
+         <MenuItem Header="更改照明与曝光…" Click="HwLight_Click"/>
+         <MenuItem Header="最佳照明自动搜索…" Click="BestLightingSearch_Click"/>
+         <MenuItem Header="拍摄图像" Click="HwCapture_Click"/>
+         <MenuItem Header="实时预览开始" Click="HwPlay_Click"/>
+         <MenuItem Header="实时预览停止" Click="HwStop_Click"/>
+         <Separator/>
+         <MenuItem Header="高精度测量模式" Click="HwLensHigh_Click"/>
+         <MenuItem Header="广角测量模式" Click="HwLensWide_Click"/>
+         <Separator/>
+         <MenuItem Header="XY 控件…" Click="HwStageXy_Click"/>
+         <MenuItem Header="Z 控件…" Click="HwStageZ_Click"/>
+         <MenuItem Header="θ 控件…" Click="HwStageTheta_Click"/>
+         <MenuItem Header="执行 AF 自动对焦" Click="HwAf_Click"/>
+        </MenuItem>
+        <Separator/>
+        <MenuItem Header="导出系统诊断包 (.zip)…" Click="ExportDiagnostics_Click"/>
+        <MenuItem Header="关于闪测工作台…" Click="About_Click"/>
+        <Separator/>
+        <MenuItem Header="返回主菜单" Click="Home_Click"/>
+       </MenuItem>
+      </Menu>
+
+      <Border Width="1" Background="#B8C0CA" Margin="2,6,2,6" DockPanel.Dock="Left"/>
+
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+       <Button x:Name="NewProgramButton" Click="New_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="新建测量程序 (Ctrl+N)"/>
+       <Button x:Name="OpenProgramButton" Click="Open_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="打开测量程序 (Ctrl+O)"/>
+       <Button x:Name="SaveProgramButton" Click="Save_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="保存测量程序 (Ctrl+S)"/>
+       <Button x:Name="TopReportButton" Click="SingleReport_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="预览 / 导出报告 (HTML · XPS · 打印)"/>
+       <Border x:Name="TopFileImportSep" Width="1" Background="#B8C0CA" Margin="2,5"/>
+       <Button x:Name="ImportImageButton" Click="Image_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="导入工件图像"/>
+       <Button x:Name="LoadDemoButton" Click="Demo_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="载入内置工件样例图"/>
+       <Menu x:Name="SampleImageMenu" Background="Transparent" VerticalAlignment="Center" Margin="1,0,0,0" FontSize="11">
+        <MenuItem Header="示例图 ▾" Padding="3,2" Foreground="#1E5EA6" FontWeight="SemiBold">
+         <MenuItem x:Name="SampleReferenceMenuItem" Header="参考图 · 设定基准" Click="SampleReference_Click"/>
+         <MenuItem x:Name="SampleRotatedMenuItem" Header="旋转图 · 自动定位复测" Click="SampleRotated_Click"/>
+         <MenuItem x:Name="SampleSceneMenuItem" Header="实拍图 · 独立工件复测" Click="SampleScene_Click"/>
+         <Separator/>
+         <MenuItem Header="空白图 · 验证未测出" Click="SampleFailure_Click"/>
+        </MenuItem>
+       </Menu>
+       <Button x:Name="ReturnRefImageButton" Content="返回参考图" Click="ReturnRefImage_Click" Visibility="Collapsed" Style="{StaticResource FlatToolbarButton}" Padding="5,2" Margin="2,0,0,0" FontSize="11" Foreground="#1E5EA6" FontWeight="SemiBold" ToolTip="返回当前测量程序的参考图像以编辑区域"/>
+      </StackPanel>
+
+      <!-- Right-Aligned Group (1-to-1 instrument layout spec, 4-4, 6-2, 8-2: Magnification, Fit, Delete, Undo/Redo, Edge/Label Mode, Loupe) -->
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+       <Button x:Name="ZoomOutButton" Click="ZoomOut_Click" Style="{StaticResource FlatToolbarButton}" Padding="2.5,3" ToolTip="缩小画面"/>
+       <ComboBox x:Name="ZoomCombo" Width="56" Height="22" Padding="3,1" Margin="1,0" FontSize="11" ToolTip="放大率" SelectionChanged="ZoomCombo_SelectionChanged" DropDownClosed="ZoomCombo_DropDownClosed">
+        <ComboBoxItem Content="适应" Tag="fit" IsSelected="True"/>
+        <ComboBoxItem Content="50%" Tag="50"/>
+        <ComboBoxItem Content="75%" Tag="75"/>
+        <ComboBoxItem Content="100%" Tag="100"/>
+        <ComboBoxItem Content="150%" Tag="150"/>
+        <ComboBoxItem Content="200%" Tag="200"/>
+        <ComboBoxItem Content="400%" Tag="400"/>
+        <ComboBoxItem x:Name="ZoomCustomItem" Content="适应" Tag="custom" Visibility="Collapsed"/>
+       </ComboBox>
+       <Button x:Name="ZoomInButton" Click="ZoomIn_Click" Style="{StaticResource FlatToolbarButton}" Padding="2.5,3" ToolTip="放大画面"/>
+       <Button x:Name="FitButton" Click="Fit_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="整体匹配显示 (Home)"/>
+       <ToggleButton x:Name="PanModeToggle" Style="{StaticResource FlatToolbarToggle}" Padding="3,3" ToolTip="平移画面（也可直接中键或按住空格拖拽）" Checked="PanMode_Changed" Unchecked="PanMode_Changed"/>
+       <Border Width="1" Background="#B8C0CA" Margin="2,5"/>
+       <Button x:Name="ToolbarDeleteButton" Click="Delete_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="删除选中要素 (Del)"/>
+       <Button x:Name="UndoButton" Click="Undo_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="还原 / 撤销 (Ctrl+Z)"/>
+       <Button x:Name="RedoButton" Click="Redo_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,3" ToolTip="重做 (Ctrl+Y)"/>
+       <Border Width="1" Background="#B8C0CA" Margin="2,5"/>
+       <ComboBox x:Name="EdgeModeCombo" Width="88" Height="22" Padding="3,1" Margin="1,0" FontSize="10.8" ToolTip="边缘点迹显示切换" SelectionChanged="EdgeModeCombo_SelectionChanged">
+        <ComboBoxItem Content="边缘+拟合" Tag="all" IsSelected="True"/>
+        <ComboBoxItem Content="边缘+卡尺" Tag="all-calipers"/>
+        <ComboBoxItem Content="仅拟合线" Tag="fit-only"/>
+        <ComboBoxItem Content="仅边缘点" Tag="edges-only"/>
+        <ComboBoxItem Content="隐藏标注" Tag="hidden"/>
+       </ComboBox>
+       <ComboBox x:Name="LabelModeCombo" Width="118" Height="22" Padding="3,1" Margin="1,0" FontSize="10.8" ToolTip="结果显示模式切换" SelectionChanged="LabelModeCombo_SelectionChanged">
+        <ComboBoxItem Content="名称+实测" Tag="name-value" IsSelected="True"/>
+        <ComboBoxItem Content="仅测量值" Tag="value-only"/>
+        <ComboBoxItem Content="差值(±)" Tag="delta"/>
+        <ComboBoxItem Content="设计/公差" Tag="nominal-tol"/>
+       </ComboBox>
+       <ToggleButton x:Name="MagnifierButton" Style="{StaticResource FlatToolbarToggle}" Padding="3,3" Margin="1,0,0,0" ToolTip="实时光学放大镜 4× (M)" Checked="Magnifier_Changed" Unchecked="Magnifier_Changed"/>
+      </StackPanel>
+     </DockPanel>
+     </ScrollViewer>
+    </Border>
+
+    <!-- Pure Black Optical Camera Viewport with Clean 3-Mode Switcher (Photo/Match | Standalone DXF | Standalone Template) -->
+    <Border Grid.Row="1" Background="#0B0D10" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="1" ClipToBounds="True">
+     <DockPanel LastChildFill="True">
+      <Border x:Name="StageViewBar" DockPanel.Dock="Top" Background="#141922" BorderBrush="#263242" BorderThickness="0,0,0,1" Height="28" Padding="6,0">
+       <DockPanel LastChildFill="True">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Stretch">
+         <ToggleButton x:Name="ViewTabPhoto" Content="原图 / 匹配结果" IsChecked="True" Click="ViewTabPhoto_Click" Style="{StaticResource StageViewTab}" ToolTip="显示工件照片及匹配定位后的叠加结果"/>
+         <ToggleButton x:Name="ViewTabDxf" Content="DXF 图纸" Click="ViewTabDxf_Click" Style="{StaticResource StageViewTab}" ToolTip="独立查看已导入的 CAD (DXF) 图纸（无需依赖照片）"/>
+         <ToggleButton x:Name="ViewTabTemplate" Content="定位模板" Click="ViewTabTemplate_Click" Style="{StaticResource StageViewTab}" ToolTip="独立查看当前定位模板及训练轮廓（无需依赖照片）"/>
+        </StackPanel>
+        <TextBlock x:Name="StageViewStatusText" Text="原图仅叠加匹配后的结果" Foreground="#889CB4" FontSize="10.2" VerticalAlignment="Center" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="10,0,2,0"/>
+       </DockPanel>
+      </Border>
+      <Grid>
+       <!-- Stage Layer 1: Workpiece Photo & Matched Result Overlay -->
+       <Grid x:Name="PhotoStageHost">
+        <controls:MeasurementCanvas x:Name="CanvasView">
+         <controls:MeasurementCanvas.ContextMenu>
+          <ContextMenu x:Name="CanvasContextMenu">
+           <MenuItem x:Name="OverlapSelectMenu" Header="选择重叠要素" Visibility="Collapsed"/>
+           <Separator x:Name="OverlapSelectSep" Visibility="Collapsed"/>
+           <MenuItem x:Name="CtxTemplateSettingsItem" Header="定位模板设置（参数 / 多工件 / 屏蔽区 / DXF）…" Click="TemplateSettings_Click" Visibility="Collapsed"/>
+           <MenuItem x:Name="CtxRedrawTemplateItem" Header="重画定位模板区域" Click="RedrawTemplate_Click" Visibility="Collapsed"/>
+           <Separator x:Name="CtxTemplateSep" Visibility="Collapsed"/>
+           <MenuItem x:Name="CtxEditItem" Header="编辑选中要素完整参数…" Click="EditTool_Click"/>
+           <MenuItem x:Name="CtxFlipScanItem" Header="⇄ 反转扫描方向" Click="EdgeQuickFlip_Click"/>
+           <MenuItem x:Name="CtxEdgeProfileItem" Header="边缘强度图（显示 / 隐藏）" Click="CtxToggleEdgeProfile_Click"/>
+           <MenuItem Header="添加局部屏蔽区（Mask）" Click="AddMask_Click"/>
+           <MenuItem Header="清除局部屏蔽区" Click="ClearMasks_Click"/>
+           <MenuItem Header="真圆度极坐标放大图…" Click="RoundnessPolar_Click"/>
+           <MenuItem x:Name="CtxToggleLabelItem" Header="隐藏 / 显示此标注框" Click="CtxToggleLabel_Click"/>
+           <MenuItem x:Name="CtxRedrawItem" Header="重画选中检测区域" Click="Redraw_Click"/>
+           <Separator/>
+           <MenuItem x:Name="CtxCopyItem" Header="复制项目 (Ctrl+C)" Click="CopyItem_Click"/>
+           <MenuItem x:Name="CtxPasteItem" Header="粘贴项目 (Ctrl+V)" Click="PasteItem_Click"/>
+           <MenuItem x:Name="CtxDuplicateItem" Header="创建副本 (Ctrl+D)" Click="Duplicate_Click"/>
+           <Separator/>
+           <MenuItem Header="图层管理…" Click="LayerManager_Click"/>
+           <MenuItem Header="CAD（DXF）图纸叠加…" Click="CadImport_Click"/>
+           <MenuItem Header="重置所有标注框位置" Click="ResetLabels_Click"/>
+           <MenuItem Header="适应窗口显示 (Home)" Click="Fit_Click"/>
+           <Separator/>
+           <MenuItem x:Name="CtxDeleteItem" Header="删除选中项目 (Del)" Click="Delete_Click"/>
+          </ContextMenu>
+         </controls:MeasurementCanvas.ContextMenu>
+        </controls:MeasurementCanvas>
+        <StackPanel x:Name="EmptyHint" VerticalAlignment="Center" HorizontalAlignment="Center">
+         <TextBlock x:Name="EmptyTitleText" Text="尚无工件图像" FontSize="19" FontWeight="SemiBold" Foreground="#AEB8C4" HorizontalAlignment="Center"/>
+         <TextBlock x:Name="EmptySubText" Text="请先导入工件图像，或载入样例图开始测量" FontSize="12" Foreground="#7D8A99" HorizontalAlignment="Center" Margin="0,7,0,14"/>
+         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button x:Name="EmptyImportBtn" Content="导入工件图像…" Click="EmptyPrimary_Click" Style="{StaticResource PrimaryButton}" Padding="16,6" Margin="4,0"/>
+          <Button x:Name="EmptySampleBtn" Content="载入样例图…" Click="EmptySecondary_Click" Padding="14,6" Margin="4,0"/>
+          <Button x:Name="EmptyDxfBtn" Content="导入 DXF…" Click="EmptyDxf_Click" Padding="14,6" Margin="4,0"/>
+         </StackPanel>
+        </StackPanel>
+        <!-- instrument layout spec, 3-6, 4-200/4-202 Authentic On-Demand Docked Hardware Controls (Collapsed by Default!) -->
+        <controls:StageZControlPanel x:Name="ImZPanel" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8,0,0,8"/>
+        <controls:StageXyControlPanel x:Name="ImXyPanel" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8,0,0,8"/>
+        <controls:StageThetaControlPanel x:Name="ImThetaPanel" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4,6,0,6"/>
+        <controls:QuickIlluminationPopup x:Name="ImQuickLightPopup" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,6"/>
+       </Grid>
+
+       <!-- Stage Layer 2: Standalone DXF Drawing Viewer (works WITH OR WITHOUT a camera photo) -->
+       <DockPanel x:Name="DxfStageHost" Visibility="Collapsed" LastChildFill="True" Background="#0B0D10">
+        <Border DockPanel.Dock="Top" Background="#17202C" BorderBrush="#283546" BorderThickness="0,0,0,1" Padding="8,4">
+         <DockPanel LastChildFill="True">
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+           <Button Content="适应视图" Click="DxfStageFit_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,0" Padding="7,2" FontSize="10.5"/>
+           <Button x:Name="DxfStageImportBtn" Content="导入 / 切换 DXF…" Click="CadImport_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,0" Padding="7,2" FontSize="10.5"/>
+           <Button x:Name="DxfStageTrainBtn" Content="注册为 DXF 模板" Click="TrainDxfTemplateDirect_Click" Style="{StaticResource PrimaryButton}" Margin="0" Padding="9,2" FontSize="10.5"/>
+          </StackPanel>
+          <TextBlock x:Name="DxfStageSummaryText" Text="尚未导入 DXF 图纸" Foreground="#C8D6E6" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+         </DockPanel>
+        </Border>
+        <Grid>
+         <controls:MeasurementCanvas x:Name="StandaloneDxfCanvas"/>
+         <StackPanel x:Name="DxfStageEmptyHint" VerticalAlignment="Center" HorizontalAlignment="Center">
+          <TextBlock Text="尚未导入 DXF 图纸" FontSize="18" FontWeight="SemiBold" Foreground="#AEB8C4" HorizontalAlignment="Center"/>
+          <TextBlock Text="无论是否加载工件照片，均可独立导入并查看 DXF 图纸、过滤图层与提取公差" FontSize="11.5" Foreground="#7D8A99" HorizontalAlignment="Center" Margin="0,7,0,14"/>
+          <Button Content="导入 DXF 图纸…" Click="CadImport_Click" Style="{StaticResource PrimaryButton}" Padding="16,6" HorizontalAlignment="Center"/>
+         </StackPanel>
+        </Grid>
+       </DockPanel>
+
+       <!-- Stage Layer 3: Standalone Location Template Viewer (works WITH OR WITHOUT a camera photo) -->
+       <DockPanel x:Name="TemplateStageHost" Visibility="Collapsed" LastChildFill="True" Background="#0B0D10">
+        <Border DockPanel.Dock="Top" Background="#17202C" BorderBrush="#283546" BorderThickness="0,0,0,1" Padding="8,4">
+         <DockPanel LastChildFill="True">
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+           <Button Content="适应视图" Click="TemplateStageFit_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,0" Padding="7,2" FontSize="10.5"/>
+           <Button x:Name="TemplateStageDrawBtn" Content="框选图像模板" Click="TemplateStageDrawImage_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,0" Padding="7,2" FontSize="10.5"/>
+           <Button x:Name="TemplateStageDxfBtn" Content="从 DXF 建立…" Click="TemplateImportDxf_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,0" Padding="7,2" FontSize="10.5"/>
+           <Button x:Name="TemplateStageVerifyBtn" Content="换图验证…" Click="VerifyTemplateImage_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,0" Padding="7,2" FontSize="10.5" ToolTip="载入另一张待测工件图并在主工作台直接执行图样搜索与测量贴合验证"/>
+           <Button x:Name="TemplateStageSettingsBtn" Content="参数设置…" Click="TemplateSettings_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,4,0" Padding="9,2" FontSize="10.5"/>
+           <Button x:Name="TemplateStageClearBtn" Content="清除" Click="ClearTemplate_Click" Style="{StaticResource PanelChipBtn}" Foreground="#C42B2B" Margin="0" Padding="7,2" FontSize="10.5"/>
+          </StackPanel>
+          <TextBlock x:Name="TemplateStageSummaryText" Text="尚未建立定位模板" Foreground="#C8D6E6" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+         </DockPanel>
+        </Border>
+        <Grid>
+         <controls:TemplatePreviewCanvas x:Name="StandaloneTemplateCanvas" CompactMode="False" ShowCrosshair="True" InteractiveViewport="True"/>
+         <StackPanel x:Name="TemplateStageEmptyActions" Visibility="Collapsed" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,28">
+          <Button Content="框选图像模板" Click="TemplateStageDrawImage_Click" Padding="14,6" Margin="4,0"/>
+          <Button Content="从 DXF 建立模板…" Click="TemplateImportDxf_Click" Style="{StaticResource PrimaryButton}" Padding="16,6" Margin="4,0"/>
+         </StackPanel>
+        </Grid>
+       </DockPanel>
+
+       <!-- Drag-and-Drop Overlay Hint (always on top across all 3 stage views) -->
+       <Border x:Name="FileDropHint" Visibility="Collapsed" IsHitTestVisible="False" Background="#CC0C1726" BorderBrush="#38BDF8" BorderThickness="2" CornerRadius="10" Margin="24">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+         <TextBlock Text="松开鼠标即可载入文件" Foreground="#7DD3FC" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+         <TextBlock Text="支持工件图像 (.png / .bmp / .jpg / .tif)、CAD 图纸 (.dxf) 与测量程序 (.fmprog / .fmint / .fmrec)" Foreground="#CBD5E1" FontSize="12.5" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+        </StackPanel>
+       </Border>
+      </Grid>
+     </DockPanel>
+    </Border>
+
+    <!-- instrument layout spec Bottom Icon Bar: Left Utilities + Right Hardware Controls (Play/Stop/Lens/XY/Z/θ/AF/Light/Capture) -->
+    <Border Grid.Row="2" Background="{DynamicResource ToolbarBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="1,0,1,1" Padding="3,0">
+     <DockPanel LastChildFill="True">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+       <Button x:Name="LayerButton" Click="LayerManager_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="图层管理与分组显隐"/>
+       <Button x:Name="CadButton" Click="CadImport_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="CAD (DXF) 图纸导入与叠加对齐"/>
+       <Button x:Name="CalibrationButton" Click="Calibration_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="标定与世界坐标设定"/>
+       <Button x:Name="BottomPolarButton" Click="RoundnessPolar_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="真圆度极坐标放大图"/>
+       <Border Width="1" Background="#B8C0CA" Margin="2,4"/>
+       <ToggleButton x:Name="ShowResultsTableToggle" Style="{StaticResource FlatToolbarToggle}" Padding="3,2" IsChecked="False"
+                     Checked="ShowResultsTableToggle_Changed" Unchecked="ShowResultsTableToggle_Changed"
+                     ToolTip="展开 / 折叠下方测量结果明细表"/>
+       <Button x:Name="BottomDetailsButton" Click="MeasurementDetails_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="查看项目逐段明细"/>
+       <Button x:Name="BottomHistoryButton" Click="History_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="查看历史测量记录"/>
+       <Button x:Name="SingleReportButton" Click="SingleReport_Click" Visibility="Collapsed" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="预览 / 导出单品检验报告"/>
+       <Button x:Name="BottomExportCsvButton" Click="Export_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="导出本次测量结果 CSV"/>
+      </StackPanel>
+
+      <!-- Exact instrument layout spec Right Hardware Control Strip (Built-in Optical Simulator + Pluggable SDK Ready!) -->
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+       <Button x:Name="HwPlayButton" Click="HwPlay_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="预览开始 · 启动相机实时取流"/>
+       <Button x:Name="HwStopButton" Click="HwStop_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="预览停止 · 暂停相机实时取流"/>
+       <Border Width="1" Background="#B8C0CA" Margin="2,4"/>
+       <Button x:Name="HwLensHighButton" Click="HwLensHigh_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="高精度测量模式 · 高倍率视场"/>
+       <Button x:Name="HwLensWideButton" Click="HwLensWide_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="广角测量模式 · 大视野全视场"/>
+       <Border Width="1" Background="#B8C0CA" Margin="2,4"/>
+       <Button x:Name="HwStageXyButton" Click="HwStageXy_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="XY 控件 · 电动 XY 载物台位置调整"/>
+       <Button x:Name="HwStageZButton" Click="HwStageZ_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="Z 控件 · 电动 Z 轴高度调整"/>
+       <Button x:Name="HwStageThetaButton" Click="HwStageTheta_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="θ 控件 · 旋转装置角度调整"/>
+       <Button x:Name="HwAfButton" Click="HwAf_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="AF · 执行自动对焦（Z 轴清晰度寻峰）"/>
+       <Button x:Name="HwLightButton" Click="HwLight_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="更改照明 · 背光 / 同轴 / 4区环光与曝光设定"/>
+       <Button x:Name="HwCaptureButton" Click="HwCapture_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="拍摄 · 采集当前相机帧载入画布"/>
+       <Border Width="1" Background="#B8C0CA" Margin="2,4"/>
+       <Button x:Name="HwConfigButton" Click="HwConfig_Click" Style="{StaticResource FlatToolbarButton}" Padding="3,2" ToolTip="硬件设备与驱动接口配置（仿真 / 真机驱动）"/>
+      </StackPanel>
+
+      <TextBlock x:Name="RecordPathText" Text="尚未执行本次测量" Foreground="{DynamicResource TextSecondary}" FontSize="10.5" VerticalAlignment="Center" Margin="6,0" MinWidth="0" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+    </Border>
+
+    <!-- Collapsible Bottom Tabular Results Table (HIDDEN by default to keep 100% full-height instrument viewport!) -->
+    <Border x:Name="BottomResultsBorder" Grid.Row="3" Visibility="Collapsed" Background="{DynamicResource DataGridBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="1,0,1,1">
+     <DataGrid x:Name="ResultsGrid" SelectionChanged="Results_SelectionChanged" MouseDoubleClick="Results_DoubleClick" BorderThickness="0" FontSize="11.5">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="测量项目" Binding="{Binding Name}" Width="165"/>
+       <DataGridTextColumn Header="测量值" Binding="{Binding ValueText}" Width="90"/>
+       <DataGridTextColumn Header="单位" Binding="{Binding Unit}" Width="45"/>
+       <DataGridTextColumn Header="下限" Binding="{Binding LowerText}" Width="72"/>
+       <DataGridTextColumn Header="上限" Binding="{Binding UpperText}" Width="72"/>
+       <DataGridTextColumn Header="判定" Binding="{Binding Status}" Width="66"/>
+       <DataGridTextColumn Header="基准 X" Binding="{Binding DatumXText}" Width="66"/>
+       <DataGridTextColumn Header="基准 Y" Binding="{Binding DatumYText}" Width="66"/>
+       <DataGridTextColumn Header="评定方法与说明" Binding="{Binding Message}" Width="*" MinWidth="170"/>
+      </DataGrid.Columns>
+      <DataGrid.RowStyle>
+       <Style TargetType="DataGridRow">
+        <Style.Triggers>
+         <DataTrigger Binding="{Binding Status}" Value="NG"><Setter Property="Foreground" Value="#C42B2B"/><Setter Property="Background" Value="#FFF1F1"/></DataTrigger>
+         <DataTrigger Binding="{Binding Status}" Value="OK"><Setter Property="Foreground" Value="#14704E"/></DataTrigger>
+         <DataTrigger Binding="{Binding Status}" Value="警告OK"><Setter Property="Foreground" Value="#9C7500"/><Setter Property="Background" Value="#FFFBE6"/></DataTrigger>
+         <DataTrigger Binding="{Binding Status}" Value="未测出"><Setter Property="Foreground" Value="#9E6A0E"/><Setter Property="Background" Value="#FFF8E6"/></DataTrigger>
+        </Style.Triggers>
+       </Style>
+      </DataGrid.RowStyle>
+     </DataGrid>
+    </Border>
+   </Grid>
+
+   <!-- RIGHT: instrument Instrument Control Console (Pages 4-2, 4-24, 4-25, 4-201, 6-2, 8-2) -->
+   <Border Grid.Column="1" Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="1">
+    <DockPanel LastChildFill="True">
+
+     <!-- (D) Bottom Common Control Area (公共控制区域 — ALWAYS stays at bottom, even in Page 4-201 Orange Light Pane!) -->
+     <Border DockPanel.Dock="Bottom" Background="{DynamicResource ConsoleBg}" BorderBrush="{DynamicResource ConsoleBorder}" BorderThickness="0,1,0,0" Padding="5">
+      <StackPanel>
+       <Grid Height="50">
+        <Grid.ColumnDefinitions>
+         <ColumnDefinition Width="*"/>
+         <ColumnDefinition Width="5"/>
+         <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Button x:Name="RunButton" Grid.Column="0" Content="执行测量" Click="Run_Click" Style="{StaticResource DarkMeasureButton}" FontSize="17" Padding="6,4" Margin="0"/>
+        <Border x:Name="VerdictLcdBorder" Grid.Column="2" Background="#0D1014" BorderBrush="#23272E" BorderThickness="1" CornerRadius="2" Padding="6,2" MouseLeftButtonUp="VerdictLcdBorder_Click">
+         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+          <TextBlock x:Name="VerdictText" Text="待测量" FontSize="22" FontWeight="Bold" Foreground="#38BDF8" HorizontalAlignment="Center" LineHeight="24"/>
+          <TextBlock x:Name="RunInfoText" Text="就绪" FontSize="9.5" Foreground="#98A4B3" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="172"/>
+         </StackPanel>
+        </Border>
+       </Grid>
+       <Grid Margin="0,4,0,0" Height="27">
+        <Grid.ColumnDefinitions>
+         <ColumnDefinition Width="*"/>
+         <ColumnDefinition Width="4"/>
+         <ColumnDefinition Width="*"/>
+         <ColumnDefinition Width="4"/>
+         <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Button x:Name="NextImageButton" Grid.Column="0" Content="新建" Click="NextImage_Click" Style="{StaticResource DarkSubButton}" Margin="0"/>
+        <Button x:Name="BottomMidButton" Grid.Column="2" Content="定位模板" Click="BottomMid_Click" Style="{StaticResource DarkSubButton}" Margin="0" ToolTip="新建或调整定位模板（框选 / DXF / 多工件 / 屏蔽区）"/>
+        <Button x:Name="BottomRightButton" Grid.Column="4" Content="保存设定" Click="BottomRight_Click" Style="{StaticResource DarkSubButton}" Margin="0"/>
+       </Grid>
+      </StackPanel>
+     </Border>
+
+     <!-- Upper Right Console: Normal Mode Workspace OR instrument layout spec Orange "调整照明·曝光" Pane -->
+     <Grid>
+      <DockPanel LastChildFill="True">
+       <!-- (A) Top Mode Banner (Green Setup / Blue Continuous / Purple Single) + Square Home Button -->
+       <Grid DockPanel.Dock="Top" Height="42" Background="{DynamicResource PanelBg}">
+        <Grid.ColumnDefinitions>
+         <ColumnDefinition Width="*"/>
+         <ColumnDefinition Width="72"/>
+        </Grid.ColumnDefinitions>
+        <Border x:Name="PanelHeaderBorder" Background="#2E9B4B" BorderBrush="#1F7636" BorderThickness="0,0,1,1">
+         <TextBlock x:Name="PanelTitle" Text="测量设定" FontSize="17" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <Button x:Name="HomeSquareButton" Grid.Column="1" Click="Home_Click" Margin="0" Padding="2" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderBrushStd}">
+         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+          <ContentPresenter x:Name="HomeIconSlot" HorizontalAlignment="Center"/>
+          <TextBlock x:Name="HomeSquareLabel" Text="返回主菜单" FontSize="10" Foreground="{DynamicResource TextPrimary}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+         </StackPanel>
+        </Button>
+       </Grid>
+
+       <!-- (B) 测量设定数据 Selector Box (Shown in Setup & Continuous per Page 4-2/6-2/6-9; HIDDEN in Single per Page 8-2!) -->
+       <Border x:Name="ProgramMetaBox" DockPanel.Dock="Top" Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="0,0,0,1" Padding="7,5,7,5">
+        <StackPanel>
+         <DockPanel LastChildFill="False" Margin="0,0,0,2">
+          <TextBlock x:Name="ProgramDataLabel" Text="测量设定数据" Foreground="{DynamicResource TextSecondary}" FontSize="10.5" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+          <TextBlock x:Name="UnitState" Text="单位 · px" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" DockPanel.Dock="Right"/>
+         </DockPanel>
+         <!-- Setup Mode Program Name + Open Button -->
+         <Grid x:Name="SetupProgramRow">
+          <Grid.ColumnDefinitions>
+           <ColumnDefinition Width="*"/>
+           <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <TextBox x:Name="ProgramNameBox" Text="未命名测量程序" LostFocus="ProgramName_Changed" KeyDown="ProgramNameBox_KeyDown" Margin="0,0,4,0" Padding="5,2" Height="24" FontSize="11.5"/>
+          <Button x:Name="SelectProgramButton" Grid.Column="1" Content="选择程序…" Click="Open_Click" Padding="9,2" Height="24" Margin="0" FontSize="11"/>
+         </Grid>
+         <!-- Continuous Mode 1-to-1 instrument layout spec Program Dropdown + [Folder] [IM] [▾] -->
+         <Grid x:Name="ProdProgramRow" Visibility="Collapsed">
+          <Grid.ColumnDefinitions>
+           <ColumnDefinition Width="*"/>
+           <ColumnDefinition Width="Auto"/>
+           <ColumnDefinition Width="Auto"/>
+           <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <ComboBox x:Name="ProdProgramCombo" Height="24" Padding="5,1" FontSize="11" SelectionChanged="ProdProgramCombo_SelectionChanged" ToolTip="切换最近或本机已保存的测量设定数据"/>
+          <Button x:Name="ProdFolderBtn" Grid.Column="1" Width="26" Height="24" Margin="3,0,0,0" Padding="2" Click="Open_Click" ToolTip="打开测量设定数据…"/>
+          <Button x:Name="ProdAutoSearchBtn" Grid.Column="2" Content="识图" Width="34" Height="24" Margin="3,0,0,0" Padding="2,0" FontSize="10.5" FontWeight="Bold" Foreground="#1A65B3" Click="ProdAutoSearchBtn_Click" ToolTip="按当前画面自动搜索匹配程序"/>
+          <Button x:Name="ProdMoreMenuBtn" Grid.Column="3" Content="▾" Width="22" Height="24" Margin="3,0,0,0" Padding="0" FontSize="11" Click="ProdMoreMenuBtn_Click" ToolTip="更多程序切换与辅助功能">
+           <Button.ContextMenu>
+            <ContextMenu x:Name="ProdMoreMenu">
+             <MenuItem Header="读取报告二维码…" Click="OpenQrProgram_Click"/>
+             <MenuItem Header="读取自动切换设定 (.fmrec)…" Click="OpenAutoSwitchPlan_Click"/>
+             <MenuItem Header="扫码枪切换程序 / 批号…" Click="OpenBarcodeSwitch_Click"/>
+             <Separator/>
+             <MenuItem x:Name="ProdMenuGuideItem" Header="显示定位指南" IsCheckable="True" Click="TogglePositioningGuide_Click"/>
+             <MenuItem x:Name="ProdMenuHotFolderItem" Header="热目录自动监控…" Click="HotFolderMenu_Click"/>
+             <MenuItem Header="批量检图（离线多图）…" Click="BatchInspect_Click"/>
+            </ContextMenu>
+           </Button.ContextMenu>
+          </Button>
+         </Grid>
+         <DockPanel x:Name="ProgramStatusRow" LastChildFill="False" Margin="0,3,0,0">
+          <TextBlock x:Name="TemplateState" Text="定位 · 未建立" FontSize="10.5" Foreground="#1A5FA8" TextDecorations="Underline" Cursor="Hand" MouseLeftButtonUp="TemplateState_Click" ToolTip="点击打开定位模板设置" DockPanel.Dock="Left" Margin="0,0,10,0"/>
+          <TextBlock x:Name="DatumState" Text="基准 · 图像坐标" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" DockPanel.Dock="Left"/>
+         </DockPanel>
+        </StackPanel>
+       </Border>
+
+       <!-- (C) Middle Body: Swaps cleanly between Setup/Single Mode and Continuous Mode -->
+       <Grid>
+      <!-- === C1: SETUP / SINGLE MODE PANEL (1-to-1 instrument layout spec, 4-24, 4-25, 8-2) === -->
+      <DockPanel x:Name="SetupAreaHost" LastChildFill="True">
+       <!-- Docked Step Guidance Strip (ONLY shown while actively drawing/picking; never floats over image!) -->
+       <Border x:Name="ActiveToolBanner" DockPanel.Dock="Top" Visibility="Collapsed" Background="#E5F1FC" BorderBrush="#6BA4DD" BorderThickness="0,0,0,1" Padding="8,5">
+        <StackPanel>
+         <DockPanel LastChildFill="False" Margin="0,0,0,3">
+          <TextBlock x:Name="ActiveToolTitleText" Text="" Foreground="#144D87" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+          <Button Content="取消 (Esc)" Click="CancelActiveTool_Click" Style="{StaticResource PanelChipBtn}" Margin="0" Padding="7,1" DockPanel.Dock="Right"/>
+         </DockPanel>
+         <TextBlock x:Name="ActiveToolGuideText" Text="" Foreground="#1E293B" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
+         <WrapPanel Orientation="Horizontal">
+          <ToggleButton x:Name="ManualMeasureToggle" Content="手动测量" Checked="ManualMeasureToggle_Changed" Unchecked="ManualMeasureToggle_Changed"
+                        Style="{StaticResource PanelChipToggle}" Margin="0,0,4,2"
+                        ToolTip="开启后无需边缘提取，直接点选任意两点测量单个线段长度或手动几何"/>
+          <ToggleButton x:Name="KeepToolToggle" Content="连续添加" Checked="KeepToolToggle_Changed" Unchecked="KeepToolToggle_Changed" Style="{StaticResource PanelChipToggle}" Margin="0,0,6,2"
+                        ToolTip="开启后完成一次绘制/点选仍保持当前工具，可连续快速添加；按 Esc 或右键退出"/>
+          <StackPanel x:Name="GuidedPickModePanel" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,0,2">
+           <Border Width="1" Background="#9CC1E6" Margin="0,2,6,2"/>
+           <Button x:Name="GuidedPickPointBtn" Content="找点" Tag="point" Click="GuidedPickMode_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,3,0" Padding="7,1"
+                   ToolTip="单击已有交点/点/圆，或在边缘上新建边缘点（不会误画圆）"/>
+           <Button x:Name="GuidedPickCircleBtn" Content="找圆心" Tag="circle" Click="GuidedPickMode_Click" Style="{StaticResource PanelChipBtn}" Margin="0" Padding="7,1"
+                   ToolTip="在圆孔边缘吸附或拖出新圆以取其圆心（仍可直接单击已有圆/点）"/>
+          </StackPanel>
+         </WrapPanel>
+        </StackPanel>
+       </Border>
+
+       <!-- Dedicated Always-Visible Compact Location Template & DXF Info Area (Setup Mode) -->
+       <Border x:Name="TemplateInfoCard" DockPanel.Dock="Top" Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="0,0,0,1" Padding="6,4" Cursor="Hand" MouseLeftButtonDown="TemplateInfoCard_MouseDown" ToolTip="单击查看定位模板详情，双击打开模板参数设置">
+        <StackPanel>
+         <Grid>
+          <Grid.ColumnDefinitions>
+           <ColumnDefinition Width="70"/>
+           <ColumnDefinition Width="7"/>
+           <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Border Grid.Column="0" Width="70" Height="46" Background="#0E141D" BorderBrush="#334155" BorderThickness="1" CornerRadius="2" ClipToBounds="True">
+           <controls:TemplatePreviewCanvas x:Name="TemplateThumbPreview" CompactMode="True" ShowCrosshair="False"/>
+          </Border>
+          <StackPanel Grid.Column="2" VerticalAlignment="Center">
+           <DockPanel LastChildFill="False" Margin="0,0,0,2">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+             <TextBlock Text="定位模板" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+             <Border x:Name="TemplateSourceBadge" Background="#E9EEF4" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="2" Padding="5,0.5" Margin="5,0,0,0" VerticalAlignment="Center">
+              <TextBlock x:Name="TemplateSourceBadgeText" Text="未建立" FontSize="9.5" FontWeight="SemiBold" Foreground="#475569"/>
+             </Border>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+             <Button x:Name="TplCardSettingsBtn" Content="设置…" Click="TemplateSettings_Click" Style="{StaticResource PanelChipBtn}" Padding="6,1" Margin="0,0,3,0" FontSize="10" ToolTip="打开定位模板注册与搜索参数设置"/>
+             <Button x:Name="TplCardVerifyBtn" Content="换图验…" Click="VerifyTemplateImage_Click" Visibility="Collapsed" Style="{StaticResource PanelChipBtn}" Padding="6,1" Margin="0,0,3,0" FontSize="10" Foreground="#137333" ToolTip="在主工作台载入待测样图验证定位与测量贴合"/>
+             <Button x:Name="TplCardDxfBtn" Content="DXF…" Click="CadImport_Click" Style="{StaticResource PanelChipBtn}" Padding="6,1" Margin="0" FontSize="10" ToolTip="导入 CAD (DXF) 图纸与模板对齐"/>
+            </StackPanel>
+           </DockPanel>
+           <TextBlock x:Name="TemplateInfoLine1" Text="尚未建立定位模板（固定位置检测）" FontSize="10.5" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+           <TextBlock x:Name="TemplateInfoLine2" Text="点「设置…」或「DXF…」建立 360° 形状定位" FontSize="10" Foreground="{DynamicResource TextSecondary}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+          </StackPanel>
+         </Grid>
+         <!-- Compact CAD/DXF quick toggle row (only visible when DXF is attached) -->
+         <Border x:Name="TemplateCadStrip" Visibility="Collapsed" Margin="0,3,0,0" Padding="5,1.5" Background="#EDF6FD" BorderBrush="#B6D4EC" BorderThickness="1" CornerRadius="2">
+          <DockPanel LastChildFill="True">
+           <Button Content="对齐…" Click="CadImport_Click" Style="{StaticResource PanelChipBtn}" Padding="5,0.5" Margin="3,0,0,0" FontSize="9.8" DockPanel.Dock="Right"/>
+           <Button Content="查看图纸" Click="ViewTabDxf_Click" Style="{StaticResource PanelChipBtn}" Padding="5,0.5" Margin="3,0,0,0" FontSize="9.8" DockPanel.Dock="Right" ToolTip="切换到独立 DXF 图纸视图"/>
+           <CheckBox x:Name="TemplateShowCadCheck" Content="显示 DXF" IsChecked="True" Click="TemplateShowCadCheck_Click" FontSize="10" FontWeight="SemiBold" Foreground="#0E4D7A" VerticalContentAlignment="Center" Margin="0,0,6,0" DockPanel.Dock="Left"/>
+           <TextBlock x:Name="TemplateCadFileText" Text="" FontSize="10" Foreground="#28587B" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          </DockPanel>
+         </Border>
+        </StackPanel>
+       </Border>
+
+       <!-- EXACT instrument layout spec 3 Blue Buttons: 坐标系设定 | 公差设定 | 概括编辑 -->
+       <Grid DockPanel.Dock="Bottom" Margin="4,4,4,4">
+        <Grid.ColumnDefinitions>
+         <ColumnDefinition Width="*"/>
+         <ColumnDefinition Width="*"/>
+         <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Button x:Name="DatumStripButton" Grid.Column="0" Content="坐标系设定" Click="DatumSettings_Click" Style="{StaticResource ImBlueStripBtn}" ToolTip="设定工件基准坐标系（单线 / 二线 / 线点）"/>
+        <Button x:Name="BatchToleranceButton" Grid.Column="1" Content="公差设定" Click="BatchTolerance_Click" Style="{StaticResource ImBlueStripBtn}" ToolTip="公差批量设定、ISO 286 孔轴配合与 ISO 2768-1/2 一般公差表"/>
+        <Button x:Name="OverviewEditButton" Grid.Column="2" Content="概括编辑" Click="OverviewEdit_Click" Style="{StaticResource ImBlueStripBtn}" ToolTip="一览编辑要素名称、排序、测量值补偿与显示开关"/>
+       </Grid>
+
+       <!-- Center Area: Swaps between 4-Column Borderless instrument Tool Tabs and Full-Panel Selected Parameter View -->
+       <Grid>
+        <!-- Layer 1: instrument 5 Official Right-Edge Vertical Tabs + 要素一览 -->
+        <TabControl x:Name="ToolsTabs" TabStripPlacement="Right" SelectionChanged="ToolsTabs_SelectionChanged" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderBrushStd}" Background="#F6FAF6" Padding="0">
+
+         <!-- Tab 0: 基本测量 (instrument layout spec: 4-col borderless icons + bottom switch bar) -->
+         <TabItem x:Name="TabBasic" Header="基&#x0a;本&#x0a;测&#x0a;量" Style="{StaticResource RightVerticalTab}" Background="#DCEEDC" Tag="#F6FAF6" IsSelected="True">
+          <Border Background="#F6FAF6">
+           <DockPanel LastChildFill="True">
+            <!-- Bottom Quick Toggle Bar (instrument layout spec 手动测量 + 连续添加) -->
+            <Border DockPanel.Dock="Bottom" Background="#EDF4ED" BorderBrush="#CCDACC" BorderThickness="0,1,0,0" Padding="10,6">
+             <DockPanel LastChildFill="False">
+              <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+               <TextBlock Text="手动测量" FontSize="11" Foreground="#2E3D4B" VerticalAlignment="Center" Margin="0,0,6,0"/>
+               <ToggleButton x:Name="ManualMeasureQuickSwitch" IsChecked="False" Width="34" Height="17" Style="{StaticResource ImPillSwitch}" Checked="ManualMeasureQuickSwitch_Changed" Unchecked="ManualMeasureQuickSwitch_Changed" ToolTip="开启后无需边缘提取，用「点－点」或「直线」直接点任意两点测单个线段长度"/>
+              </StackPanel>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+               <TextBlock Text="连续添加" FontSize="11" Foreground="#2E3D4B" VerticalAlignment="Center" Margin="0,0,6,0"/>
+               <ToggleButton x:Name="KeepToolQuickSwitch" IsChecked="False" Width="34" Height="17" Style="{StaticResource ImPillSwitch}" Checked="KeepToolQuickSwitch_Changed" Unchecked="KeepToolQuickSwitch_Changed" ToolTip="开启后完成一个要素仍保持工具，可连续快速测量"/>
+              </StackPanel>
+             </DockPanel>
+            </Border>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="4,3">
+             <StackPanel x:Name="DrawingTools">
+              <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="距离测量" Style="{StaticResource GroupHeader}"/></Border>
+              <UniformGrid Columns="4">
+               <Button x:Name="BtnLineLine" Tag="line-line" Click="GuidedDistance_Click" Style="{StaticResource ImToolTile}" ToolTip="在图上依次点选或拖出两条直线，自动测量线间距离"/>
+               <Button x:Name="BtnLinePoint" Tag="line-point" Click="GuidedDistance_Click" Style="{StaticResource ImToolTile}" ToolTip="先选或画直线，再选已有边缘点/交点或穿过边缘拖出边缘点，测点到线距离"/>
+               <Button x:Name="BtnPointPoint" Tag="point-point" Click="GuidedDistance_Click" Style="{StaticResource ImToolTile}" ToolTip="依次选点或穿过边缘拖出两个边缘点，测量两点间距离"/>
+               <Button x:Name="BtnCircle" Tag="circle" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="在圆周点 3 点定圆，或从圆心拖到圆周"/>
+               <Button x:Name="BtnCircleCircle" Tag="circle-circle" Click="GuidedDistance_Click" Style="{StaticResource ImToolTile}" ToolTip="在图上依次点选、3点定圆或拖出两个圆，自动测量圆心距/壁厚"/>
+               <Button x:Name="BtnCircleLine" Tag="circle-line" Click="GuidedDistance_Click" Style="{StaticResource ImToolTile}" ToolTip="在图上依次指定一个圆和一条直线，自动测量圆到线距离"/>
+               <Button x:Name="BtnCirclePoint" Tag="circle-point" Click="GuidedDistance_Click" Style="{StaticResource ImToolTile}" ToolTip="先选或画圆，再选点或穿过边缘拖出边缘点，测量圆到点距离"/>
+               <Button x:Name="BtnArc" Tag="arc" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="依次点 3 点定弧（起点→中点→终点），或从圆心拖到圆弧中点"/>
+              </UniformGrid>
+
+              <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="角度 · 基准坐标 · 运算" Style="{StaticResource GroupHeader}"/></Border>
+              <UniformGrid Columns="4">
+               <Button x:Name="BtnAngle" Tag="kind:Angle" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="在图上依次点选或拖出两条直线，测量两线夹角"/>
+               <Button x:Name="BtnCoordX" Tag="kind:CoordinateX" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="单击图上要素，读取其在基准坐标系下的 X 坐标"/>
+               <Button x:Name="BtnCoordY" Tag="kind:CoordinateY" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="单击图上要素，读取其在基准坐标系下的 Y 坐标"/>
+               <Button x:Name="BtnFormula" Click="Formula_Click" Style="{StaticResource ImToolTile}" ToolTip="运算公式工具（引用已测项目进行四则与函数运算）"/>
+              </UniformGrid>
+             </StackPanel>
+            </ScrollViewer>
+           </DockPanel>
+          </Border>
+         </TabItem>
+
+         <!-- Tab 1: 辅助工具 (instrument layout spec: 4-col borderless icons) -->
+         <TabItem x:Name="TabAux" Header="辅&#x0a;助&#x0a;工&#x0a;具" Style="{StaticResource RightVerticalTab}" Background="#DAE6F5" Tag="#F5F8FC">
+          <Border Background="#F5F8FC">
+           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="4,3">
+            <StackPanel x:Name="AuxToolsPanel">
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="点 · 结合" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="4">
+              <Button x:Name="BtnMidpoint" Tag="kind:Midpoint" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="由两点或两圆心构造中点"/>
+              <Button x:Name="BtnIntersection" Tag="kind:Intersection" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="由两条直线求理论交点"/>
+              <Button x:Name="BtnCombineLine" Tag="kind:CombineLine" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="合并 2 条共线直边的所有亚像素边缘点拟合为统一参考直线"/>
+              <Button x:Name="BtnCombineCircle" Tag="kind:CombineCircle" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="合并 2 段同心圆弧/圆的所有亚像素边缘点拟合为完整圆"/>
+             </UniformGrid>
+
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="线" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="4">
+              <Button x:Name="BtnCenterLine" Tag="center-line" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="沿工件中心拖出路径，由两侧边缘中点拟合中心线"/>
+              <Button x:Name="BtnPerp" Tag="kind:PerpendicularLine" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="过指定点作基准直线的垂直线"/>
+              <Button x:Name="BtnParallel" Tag="kind:ParallelLine" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="过指定点作基准直线的平行线"/>
+              <Button x:Name="BtnTangentLine" Tag="kind:TangentLine" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="由两圆或点与圆构造外/内公切线"/>
+             </UniformGrid>
+
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="圆 · 拟合构造 · 基准" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="4">
+              <Button x:Name="BtnCircleCenter" Tag="kind:CircleCenter" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="提取已有圆或圆弧的圆心点"/>
+              <Button x:Name="BtnTangentCircle" Tag="kind:TangentCircle" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="构造与两要素相切的固定半径圆"/>
+              <Button x:Name="BtnMidCircle" Tag="kind:MidCircle" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="由两个同心圆构造中值圆"/>
+              <Button x:Name="BtnPointAngleLine" Tag="kind:PointAngleLine" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="过指定点按角度构造参考直线"/>
+              <Button x:Name="BtnApproxLine" Tag="kind:ApproxLine" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="由多个已有圆心或点最小二乘拟合近似直线"/>
+              <Button x:Name="BtnApproxCircle" Tag="kind:ApproxCircle" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="由 3 个及以上已有圆心或点最小二乘拟合近似圆"/>
+              <Button x:Name="BtnDatum" Tag="datum" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="沿工件基准边拖出直线，建立工件基准坐标系"/>
+              <Button x:Name="BtnDistance" Click="Distance_Click" Style="{StaticResource ImToolTile}" ToolTip="依次单击图上任意两个已有要素（点/圆/线）测间距"/>
+             </UniformGrid>
+            </StackPanel>
+           </ScrollViewer>
+          </Border>
+         </TabItem>
+
+         <!-- Tab 2: 应用工具 (instrument layout spec: 节距 / 宽度 / 角R / C面 / 槽孔 / 面积周长 + 定位模板) -->
+         <TabItem x:Name="TabApp" Header="应&#x0a;用&#x0a;工&#x0a;具" Style="{StaticResource RightVerticalTab}" Background="#E4DDF3" Tag="#F8F6FC">
+          <Border Background="#F8F6FC">
+           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="4,3">
+            <StackPanel x:Name="AppToolsPanel">
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="节距 · 边缘宽度 · 粗细" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="4">
+              <Button x:Name="BtnPitch" Tag="pitch" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="沿重复边缘拖出扫描线，测量直线节距、节距倾斜角与缺齿"/>
+              <Button x:Name="BtnCircularPitch" Tag="circular-pitch" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="从圆心拖到分度圆半径，测量圆周节距、中心角与齿数"/>
+              <Button x:Name="BtnWidth" Tag="width" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="沿工件中心拖出路径，多卡尺测量平均/最大/最小宽度"/>
+              <Button x:Name="BtnThickness" Tag="kind:Thickness" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="测量两圆内外径差/壁厚或两平行直边厚度"/>
+             </UniformGrid>
+
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="特征轮廓 · 螺纹" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="4">
+              <Button x:Name="BtnCornerR" Tag="kind:CornerRadius" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="依次选取构成拐角的两条直线，自动拟合输出角 R 半径（双线引导）"/>
+              <Button x:Name="BtnChamfer" Tag="kind:Chamfer" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="依次选取构成倒角的两条直线，自动拟合 C 面尺寸、斜边长或角度（双线引导）"/>
+              <Button x:Name="BtnSlot" Tag="kind:Slot" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="依次选取槽孔两侧的两条平行直边，自动检测两端圆弧并输出总长 L、槽宽 W、圆心距或端 R"/>
+              <Button x:Name="BtnAreaPerim" Tag="area-perim" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="框选闭合轮廓，精确计算面积与周长"/>
+              <Button x:Name="BtnCircleCross" Tag="kind:CircleCross" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="提取圆在指定方向或 X/Y 轴向的圆径十字跨距"/>
+              <Button x:Name="BtnThread" Tag="thread" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="框选螺纹段，自动测量大径/中径/小径/螺距/牙型角"/>
+             </UniformGrid>
+
+             <StackPanel x:Name="TemplateGroupPanel">
+              <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="定位图样与多工件（连续测量）" Style="{StaticResource GroupHeader}"/></Border>
+              <UniformGrid Columns="4">
+               <Button x:Name="BtnTemplate" Tag="template" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="框选工件特征轮廓注册形状定位模板"/>
+               <Button x:Name="BtnMultiWorkpiece" Click="TemplateSettings_Click" Style="{StaticResource ImToolTile}" ToolTip="设定一图多工件同时检测数量与匹配相似度"/>
+              </UniformGrid>
+             </StackPanel>
+            </StackPanel>
+           </ScrollViewer>
+          </Border>
+         </TabItem>
+
+         <!-- Tab 3: 几何公差 (instrument layout spec) -->
+         <TabItem x:Name="TabGdt" Header="几&#x0a;何&#x0a;公&#x0a;差" Style="{StaticResource RightVerticalTab}" Background="#F3DCE4" Tag="#FDF6F8">
+          <Border Background="#FDF6F8">
+           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="4,3">
+            <StackPanel x:Name="GdtToolsPanel">
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="形状公差" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="3">
+              <Button x:Name="BtnStraightness" Tag="kind:Straightness" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="真直度：基于实测直线边缘点的最小区域/法向峰谷差"/>
+              <Button x:Name="BtnCircularity" Tag="kind:Circularity" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="真圆度：基于实测圆/圆弧边缘点的最小区域圆度"/>
+              <Button x:Name="BtnProfile" Tag="profile" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="轮廓度：框选区域并与已导入 DXF 理论图纸逐点比对偏差"/>
+             </UniformGrid>
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="定向公差" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="3">
+              <Button x:Name="BtnPerpendicularity" Tag="kind:Perpendicularity" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="直角度：被测直线相对基准直线的垂直公差带宽度"/>
+              <Button x:Name="BtnParallelism" Tag="kind:Parallelism" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="平行度：被测直线相对基准直线的平行公差带宽度"/>
+             </UniformGrid>
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="位置公差" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="3">
+              <Button x:Name="BtnPosition" Tag="kind:Position" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="点的位置度：基准坐标系下 ∅ 2×径向偏移"/>
+              <Button x:Name="BtnConcentricity" Tag="kind:Concentricity" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="同心度：两圆/圆弧圆心偏心距的 2 倍"/>
+              <Button x:Name="BtnSymmetry" Tag="kind:Symmetry" Click="QuickTool_Click" Style="{StaticResource ImToolTile}" ToolTip="对称度：要素或双要素中点相对基准直线的 2×偏移"/>
+             </UniformGrid>
+            </StackPanel>
+           </ScrollViewer>
+          </Border>
+         </TabItem>
+
+         <!-- Tab 4: 要素工具 (instrument layout spec) -->
+         <TabItem x:Name="TabFeature" Header="要&#x0a;素&#x0a;工&#x0a;具" Style="{StaticResource RightVerticalTab}" Background="#D7ECF6" Tag="#F4F9FC">
+          <Border Background="#F4F9FC">
+           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="4,3">
+            <StackPanel x:Name="FeatureToolsPanel">
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="点" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="4">
+              <Button x:Name="BtnEdgePoint" Tag="edge-point" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="穿过待测边缘拖出短扫描线，提取亚像素边缘点"/>
+              <Button x:Name="BtnExtremePoint" Tag="extreme-point" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="框选区域自动提取最上/最下/最左/最右亚像素极值点"/>
+             </UniformGrid>
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="直线 · 峰值 · 规线" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="4">
+              <Button x:Name="BtnLine" Tag="line" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="在待测边缘上拖出直线要素"/>
+              <Button x:Name="BtnCenterLine2" Tag="center-line" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="沿工件中心拖出扫描路径，由两侧边缘中点拟合中心线"/>
+              <Button x:Name="BtnPeakLine" Tag="peak-line" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="提取波浪/齿形边缘的最外侧或最内侧峰值包络线"/>
+              <Button x:Name="BtnGaugeLine" Tag="gauge-line" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="拖出或偏移构造虚拟测量仪线（支持跨边宽度检测）"/>
+             </UniformGrid>
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="圆 · 峰值圆" Style="{StaticResource GroupHeader}"/></Border>
+             <UniformGrid Columns="4">
+              <Button x:Name="BtnCircleDirect" Tag="circle" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="在圆周点 3 点定圆，或从圆心拖到圆周"/>
+              <Button x:Name="BtnArc2" Tag="arc" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="依次点 3 点定弧（起点→中点→终点），或从圆心拖到圆弧边界"/>
+              <Button x:Name="BtnPeakCircle" Tag="peak-circle" Click="Tool_Click" Style="{StaticResource ImToolTile}" ToolTip="从圆心拖到轮廓边缘，提取最小外接圆或最大内切峰值圆"/>
+             </UniformGrid>
+             <Border Style="{StaticResource ImSectionBar}"><TextBlock Text="完整工具库" Style="{StaticResource GroupHeader}"/></Border>
+             <Button Content="打开完整测量 / 辅助工具库…" Click="Library_Click" Padding="8,6" Margin="4,4"/>
+            </StackPanel>
+           </ScrollViewer>
+          </Border>
+         </TabItem>
+
+         <!-- Tab 5: 要素一览 + 完整行内编辑 -->
+         <TabItem x:Name="TabItems" Header="要&#x0a;素&#x0a;一&#x0a;览" Style="{StaticResource RightVerticalTab}" Background="#E3E6EC" Tag="#F6F7F9">
+          <Border Background="#F6F7F9">
+           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="4,3">
+            <StackPanel>
+             <DockPanel LastChildFill="False" Margin="2,2,2,4">
+              <TextBlock Text="已添加项目（双击编辑）" Style="{StaticResource GroupHeader}" Margin="2,0" DockPanel.Dock="Left"/>
+              <Button x:Name="DeleteButton" Content="删除" Click="Delete_Click" Padding="7,2" FontSize="11" DockPanel.Dock="Right"/>
+              <Button x:Name="DuplicateButton" Content="复制" Click="Duplicate_Click" Padding="7,2" Margin="0,0,4,0" FontSize="11" ToolTip="复制选中测量项目 (Ctrl+D)" DockPanel.Dock="Right"/>
+             </DockPanel>
+             <ListBox x:Name="ItemList" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="1" MinHeight="120" MaxHeight="220" SelectionChanged="ItemList_SelectionChanged" MouseDoubleClick="ItemList_DoubleClick" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="{DynamicResource InputBg}">
+              <ListBox.ContextMenu>
+               <ContextMenu>
+                <MenuItem Header="编辑完整参数…" Click="EditTool_Click"/>
+                <MenuItem Header="重画检测区域" Click="Redraw_Click"/>
+                <MenuItem Header="复制项目 (Ctrl+D)" Click="Duplicate_Click"/>
+                <Separator/>
+                <MenuItem Header="图层管理…" Click="LayerManager_Click"/>
+                <MenuItem Header="公差批量设定…" Click="BatchTolerance_Click"/>
+                <Separator/>
+                <MenuItem Header="删除选中项目" Click="Delete_Click"/>
+               </ContextMenu>
+              </ListBox.ContextMenu>
+              <ListBox.ItemTemplate>
+               <DataTemplate>
+                <Border Padding="6,5" BorderBrush="{DynamicResource BorderBrushLight}" BorderThickness="0,0,0,1">
+                 <DockPanel>
+                  <TextBlock Text="{Binding Name}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" DockPanel.Dock="Top"/>
+                  <TextBlock Text="{Binding Description}" Foreground="{DynamicResource TextSecondary}" FontSize="10" Margin="0,2,0,0"/>
+                 </DockPanel>
+                </Border>
+               </DataTemplate>
+              </ListBox.ItemTemplate>
+             </ListBox>
+
+             <!-- Inline Parameter / Tolerance Editor -->
+             <Border x:Name="EditorPanel" Visibility="Collapsed" Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="1" Padding="7,6" Margin="0,6,0,2">
+              <StackPanel>
+               <DockPanel LastChildFill="False" Margin="0,0,0,5">
+                <TextBlock Text="参数与公差设定" FontSize="11.5" FontWeight="SemiBold" Foreground="#1D5087" DockPanel.Dock="Left"/>
+                <Button x:Name="FullParamButton" Content="完整参数…" Click="EditTool_Click" Padding="7,2" FontSize="10.5" DockPanel.Dock="Right"/>
+                <Button x:Name="UseMeasuredNominalBtn" Content="← 设为实测" Click="UseMeasuredNominal_Click" Padding="6,2" Margin="0,0,4,0" FontSize="10" ToolTip="将当前实测值一键写入设计值" DockPanel.Dock="Right"/>
+               </DockPanel>
+               <TextBlock Text="项目名称" FontSize="10.5" Foreground="#4E5866"/>
+               <TextBox x:Name="NameBox" Padding="5,3" Margin="0,2,0,5" KeyDown="EditorInput_KeyDown"/>
+               <StackPanel x:Name="ToleranceFieldsPanel">
+                <Grid>
+                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                 <StackPanel Margin="0,0,3,0"><TextBlock Text="设计值" FontSize="10.5" Foreground="#4E5866"/><TextBox x:Name="NominalBox" Text="0" Padding="4,3" Margin="0,2,0,5" KeyDown="EditorInput_KeyDown"/></StackPanel>
+                 <StackPanel Grid.Column="1" Margin="2,0"><TextBlock Text="下偏差" FontSize="10.5" Foreground="#4E5866"/><TextBox x:Name="LowerToleranceBox" Text="-1" Padding="4,3" Margin="0,2,0,5" KeyDown="EditorInput_KeyDown" ToolTip="公差下偏差（对称公差请填负数，如 -0.5）"/></StackPanel>
+                 <StackPanel Grid.Column="2" Margin="3,0,0,0"><TextBlock Text="上偏差" FontSize="10.5" Foreground="#4E5866"/><TextBox x:Name="UpperToleranceBox" Text="1" Padding="4,3" Margin="0,2,0,5" KeyDown="EditorInput_KeyDown" LostFocus="UpperTolerance_LostFocus"/></StackPanel>
+                </Grid>
+                <WrapPanel Margin="0,0,0,6">
+                 <CheckBox x:Name="EvaluateBox" Content="公差判定" Margin="0,0,10,0" IsChecked="True" FontSize="11"/>
+                 <CheckBox x:Name="EvalLowerBox" Content="限下限" Margin="0,0,10,0" IsChecked="True" FontSize="11"/>
+                 <CheckBox x:Name="EvalUpperBox" Content="限上限" IsChecked="True" FontSize="11"/>
+                </WrapPanel>
+               </StackPanel>
+               <TextBlock x:Name="ReferenceOnlyNote" Text="此项目为辅助参考要素，不参与尺寸公差判定。" Visibility="Collapsed" FontSize="10.5" Foreground="#607080" Margin="0,0,0,6"/>
+               <StackPanel x:Name="DistancePanel" Visibility="Collapsed">
+                <TextBlock Text="距离模式" FontSize="10.5" Foreground="#4E5866"/>
+                <ComboBox x:Name="DistanceModeBox" Padding="4,3" Margin="0,2,0,5">
+                 <ComboBoxItem Content="中心距 / 要素间距离" Tag="euclidean" IsSelected="True"/>
+                 <ComboBoxItem Content="最小距离（壁厚 / 最小间隙）" Tag="minimum"/>
+                 <ComboBoxItem Content="最大跨距（外径跨距）" Tag="maximum"/>
+                 <ComboBoxItem Content="沿基准 X 轴投影" Tag="x"/>
+                 <ComboBoxItem Content="沿基准 Y 轴投影" Tag="y"/>
+                </ComboBox>
+                <TextBlock Text="起始要素" FontSize="10.5" Foreground="#4E5866"/><ComboBox x:Name="ReferenceABox" DisplayMemberPath="Name" Padding="4,3" Margin="0,2,0,5"/>
+                <TextBlock Text="结束要素" FontSize="10.5" Foreground="#4E5866"/><ComboBox x:Name="ReferenceBBox" DisplayMemberPath="Name" Padding="4,3" Margin="0,2,0,5"/>
+               </StackPanel>
+               <StackPanel x:Name="EdgePanel">
+                <Grid>
+                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                 <StackPanel Margin="0,0,4,0"><TextBlock Text="搜索半宽 / px" FontSize="10.5" Foreground="#4E5866"/><TextBox x:Name="WidthBox" Text="12" Padding="4,3" Margin="0,2,0,5" KeyDown="EditorInput_KeyDown"/></StackPanel>
+                 <StackPanel Grid.Column="1" Margin="4,0,0,0"><TextBlock Text="边缘阈值" FontSize="10.5" Foreground="#4E5866"/><TextBox x:Name="ThresholdBox" Text="20" Padding="4,3" Margin="0,2,0,5" KeyDown="EditorInput_KeyDown"/></StackPanel>
+                </Grid>
+                <TextBlock Text="边缘极性" FontSize="10.5" Foreground="#4E5866"/>
+                <ComboBox x:Name="TransitionBox" Padding="4,3" Margin="0,2,0,6">
+                 <ComboBoxItem Content="任意边缘" Tag="all" IsSelected="True"/>
+                 <ComboBoxItem Content="暗 → 明" Tag="positive"/>
+                 <ComboBoxItem Content="明 → 暗" Tag="negative"/>
+                </ComboBox>
+               </StackPanel>
+               <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Button x:Name="RedrawButton" Content="重画区域" Click="Redraw_Click" Padding="5,5" FontSize="11"/>
+                <Button Grid.Column="1" Content="应用参数" Style="{StaticResource PrimaryButton}" Click="Apply_Click" Padding="5,5" FontSize="11"/>
+               </Grid>
+              </StackPanel>
+             </Border>
+            </StackPanel>
+           </ScrollViewer>
+          </Border>
+         </TabItem>
+        </TabControl>
+
+        <!-- Layer 2: instrument layout spec Clean Selected Parameter View (Mode + Name/Tolerance first, Edge Parameters collapsed by default) -->
+        <Border x:Name="SelectedFeaturePane" Visibility="Collapsed" Background="#F4F6F9" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="0,0,0,1">
+         <DockPanel LastChildFill="True">
+          <!-- Parameter View Header (responsive Grid so button never clips) -->
+          <Border DockPanel.Dock="Top" Background="#E4F0FB" BorderBrush="#9EC4E8" BorderThickness="0,0,0,1" Padding="8,6">
+           <Grid>
+            <Grid.ColumnDefinitions>
+             <ColumnDefinition Width="*"/>
+             <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,6,0" VerticalAlignment="Center">
+             <TextBlock x:Name="SelectedPaneTitle" Text="要素参数设定" FontSize="12.5" FontWeight="Bold" Foreground="#13457A" TextTrimming="CharacterEllipsis"/>
+             <TextBlock x:Name="SelectedPaneValue" Text="实测值 —" FontSize="11" Foreground="#2E5F91" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <Button Grid.Column="1" Content="← 返回工具" Click="CloseSelectedPane_Click" Style="{StaticResource PanelChipBtn}" Margin="0" Padding="7,4" VerticalAlignment="Center"/>
+           </Grid>
+          </Border>
+
+          <!-- Action Footer: [重画区域] [完整参数…] [删除] | [确定] -->
+          <Border DockPanel.Dock="Bottom" Background="#E7EBF0" BorderBrush="#C4CCD6" BorderThickness="0,1,0,0" Padding="6,5">
+           <Grid>
+            <Grid.ColumnDefinitions>
+             <ColumnDefinition Width="*"/>
+             <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+             <Button x:Name="PaneRedrawBtn" Content="重画区域" Click="Redraw_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,0" Padding="6,4"/>
+             <Button Content="完整参数…" Click="EditTool_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,0" Padding="6,4"/>
+             <Button Content="删除" Click="Delete_Click" Style="{StaticResource PanelChipBtn}" Foreground="#C42B2B" Margin="0" Padding="6,4"/>
+            </WrapPanel>
+            <Button Grid.Column="1" Content="确定" Click="ConfirmSelectedPane_Click" Style="{StaticResource PrimaryButton}" Padding="16,4" FontSize="11.5" FontWeight="SemiBold" Margin="4,0,0,0"/>
+           </Grid>
+          </Border>
+
+          <!-- Clean Scrollable Parameter Cards -->
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="7,7,7,4">
+           <StackPanel>
+            <!-- Card 1A: Circle Output Mode (always prominent at top like instrument layout spec) -->
+            <Border x:Name="EdgeCircleModePanel" Visibility="Collapsed" Style="{StaticResource ParamCard}">
+             <StackPanel>
+              <TextBlock Text="圆输出方式" FontSize="11" FontWeight="SemiBold" Foreground="#1E4B7A" Margin="0,0,0,5"/>
+              <WrapPanel>
+               <Button x:Name="CircModeDiaBtn" Content="直径" Tag="diameter" Click="CircleQuickMode_Click" Style="{StaticResource PanelChipBtn}"/>
+               <Button x:Name="CircModeRadBtn" Content="半径" Tag="radius" Click="CircleQuickMode_Click" Style="{StaticResource PanelChipBtn}"/>
+               <Button x:Name="CircModeMicBtn" Content="最大内切圆" Tag="maximum-inscribed" Click="CircleQuickMode_Click" Style="{StaticResource PanelChipBtn}"/>
+               <Button x:Name="CircModeMccBtn" Content="最小外接圆" Tag="minimum-circumscribed" Click="CircleQuickMode_Click" Style="{StaticResource PanelChipBtn}"/>
+              </WrapPanel>
+             </StackPanel>
+            </Border>
+
+            <!-- Card 1B: Distance Mode & Reference Jump Card -->
+            <Border x:Name="DistanceQuickBar" Visibility="Collapsed" Style="{StaticResource ParamCard}">
+             <StackPanel>
+              <TextBlock Text="距离评定模式" FontSize="11" FontWeight="SemiBold" Foreground="#1E4B7A" Margin="0,0,0,6"/>
+              <WrapPanel Margin="0,0,0,4">
+               <Button x:Name="DistModeCenterBtn" Content="中心 / 直接" Tag="euclidean" Click="DistanceQuickMode_Click" Style="{StaticResource PanelChipBtn}"/>
+               <Button x:Name="DistModeMinBtn" Content="最小距(壁厚)" Tag="minimum" Click="DistanceQuickMode_Click" Style="{StaticResource PanelChipBtn}"/>
+               <Button x:Name="DistModeMaxBtn" Content="最大跨距" Tag="maximum" Click="DistanceQuickMode_Click" Style="{StaticResource PanelChipBtn}"/>
+               <Button x:Name="DistModeXBtn" Content="X 投影" Tag="x" Click="DistanceQuickMode_Click" Style="{StaticResource PanelChipBtn}"/>
+               <Button x:Name="DistModeYBtn" Content="Y 投影" Tag="y" Click="DistanceQuickMode_Click" Style="{StaticResource PanelChipBtn}"/>
+              </WrapPanel>
+              <TextBlock Text="关联源要素与公差" FontSize="10.5" Foreground="#5A6675" Margin="0,2,0,3"/>
+              <WrapPanel>
+               <Border x:Name="DistRefSep" Visibility="Collapsed" Width="0"/>
+               <Button x:Name="DistRefABtn" Content="调A" Click="JumpRefFeature_Click" Style="{StaticResource PanelChipBtn}" Foreground="#17599E"/>
+               <Button x:Name="DistRefBBtn" Content="调B" Click="JumpRefFeature_Click" Style="{StaticResource PanelChipBtn}" Foreground="#17599E"/>
+               <Button Content="公差与命名" Click="QuickTolToggle_Click" Style="{StaticResource PanelChipBtn}" Foreground="#9A6700"/>
+              </WrapPanel>
+             </StackPanel>
+            </Border>
+
+            <!-- Card 1C: General / Application / GDT Feature Card -->
+            <Border x:Name="GeneralQuickBar" Visibility="Collapsed" Style="{StaticResource ParamCard}">
+             <StackPanel>
+              <TextBlock x:Name="GeneralQuickTitle" Text="" Foreground="#1E4B7A" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,5" TextTrimming="CharacterEllipsis"/>
+              <StackPanel x:Name="GenSubModeSection" Visibility="Collapsed" Margin="0,0,0,5">
+               <TextBlock x:Name="GenSubModeLabel" Text="输出模式" FontSize="10.5" Foreground="#5A6675" Margin="0,0,0,3"/>
+               <WrapPanel x:Name="GenSubModePanel"/>
+              </StackPanel>
+              <StackPanel x:Name="GenAuxRowSection" Visibility="Collapsed" Margin="0,0,0,5">
+               <TextBlock x:Name="GenAuxRowLabel" Text="构造位置" FontSize="10.5" Foreground="#5A6675" Margin="0,0,0,3"/>
+               <WrapPanel x:Name="GenAuxRowPanel"/>
+              </StackPanel>
+              <StackPanel x:Name="GenRadiusSection" Visibility="Collapsed" Margin="0,0,0,5">
+               <Grid x:Name="GenFixedRadiusRow" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                 <ColumnDefinition Width="Auto"/>
+                 <ColumnDefinition Width="*"/>
+                 <ColumnDefinition Width="Auto"/>
+                 <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="固定半径" FontSize="10.5" Foreground="#5A6675" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="GenRadiusBox" Grid.Column="1" Padding="4,2" FontSize="11" KeyDown="GenRadiusBox_KeyDown"/>
+                <TextBlock x:Name="GenRadiusUnitText" Grid.Column="2" Text="px" FontSize="10.5" Foreground="#5A6675" VerticalAlignment="Center" Margin="4,0,5,0"/>
+                <Button Grid.Column="3" Content="应用" Click="GenRadiusApply_Click" Style="{StaticResource PanelChipBtn}" Margin="0" Padding="8,2"/>
+               </Grid>
+               <Grid x:Name="GenRefRadiusRow" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                 <ColumnDefinition Width="Auto"/>
+                 <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="参考半径" FontSize="10.5" Foreground="#5A6675" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox x:Name="GenRefCCombo" Grid.Column="1" DisplayMemberPath="Name" Padding="4,2" FontSize="11" SelectionChanged="GenRefCCombo_SelectionChanged"/>
+               </Grid>
+              </StackPanel>
+              <TextBlock Text="快捷操作" FontSize="10.5" Foreground="#5A6675" Margin="0,0,0,3"/>
+              <WrapPanel>
+               <Button x:Name="GenRefABtn" Content="调A" Visibility="Collapsed" Click="JumpRefFeature_Click" Style="{StaticResource PanelChipBtn}" Foreground="#17599E"/>
+               <Button x:Name="GenRefBBtn" Content="调B" Visibility="Collapsed" Click="JumpRefFeature_Click" Style="{StaticResource PanelChipBtn}" Foreground="#17599E"/>
+               <Button x:Name="GenMaskBtn" Content="+ 屏蔽区" Visibility="Collapsed" Click="AddMask_Click" Style="{StaticResource PanelChipBtn}"/>
+               <Button x:Name="GenClearMaskBtn" Content="清除屏蔽" Visibility="Collapsed" Click="ClearMasks_Click" Style="{StaticResource PanelChipBtn}" Foreground="#C42B2B"/>
+               <Button x:Name="GenPolarBtn" Content="极坐标图" Visibility="Collapsed" Click="RoundnessPolar_Click" Style="{StaticResource PanelChipBtn}" Foreground="#17599E"/>
+               <Button x:Name="GenQuickTolBtn" Content="公差与命名" Click="QuickTolToggle_Click" Style="{StaticResource PanelChipBtn}" Foreground="#9A6700"/>
+               <Button x:Name="GenToggleLabelBtn" Content="隐藏标注" Click="CtxToggleLabel_Click" Style="{StaticResource PanelChipBtn}"/>
+              </WrapPanel>
+             </StackPanel>
+            </Border>
+
+            <!-- Card 2: Inline Quick Name & Tolerance Card (instrument layout spec primary focus) -->
+            <Border x:Name="QuickTolPanel" Visibility="Collapsed" Background="White" BorderBrush="#2C7FD0" BorderThickness="1" CornerRadius="2" Padding="8,7" Margin="0,0,0,6">
+             <StackPanel>
+              <DockPanel LastChildFill="False" Margin="0,0,0,5">
+               <TextBlock x:Name="QuickTolHeaderText" Text="名称与公差设定" Foreground="#144D87" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+               <Button Content="×" Click="QuickTolClose_Click" Style="{StaticResource PanelChipBtn}" Margin="0" Padding="5,0" FontSize="12" DockPanel.Dock="Right"/>
+              </DockPanel>
+              <Grid Margin="0,0,0,5">
+               <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+               <TextBlock Text="名称" Foreground="#4E5866" FontSize="10.5" VerticalAlignment="Center"/>
+               <TextBox x:Name="QuickTolNameBox" Grid.Column="1" Padding="4,2" FontSize="11" KeyDown="QuickTolInput_KeyDown"/>
+              </Grid>
+              <StackPanel x:Name="QuickTolLimitsGroup">
+               <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="设计值" Foreground="#4E5866" FontSize="10.5" VerticalAlignment="Center"/>
+                <TextBox x:Name="QuickTolNomBox" Grid.Column="1" Padding="4,2" FontSize="11" KeyDown="QuickTolInput_KeyDown"/>
+                <Button Grid.Column="2" Content="← 实测" Click="QuickTolUseMeasured_Click" Style="{StaticResource PanelChipBtn}" Margin="4,0,0,0" Padding="6,2" ToolTip="一键将当前实测值写入设计值"/>
+               </Grid>
+               <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <TextBlock Text="下偏差" Foreground="#4E5866" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,5,0" MinWidth="41"/>
+                <TextBox x:Name="QuickTolLowBox" Grid.Column="1" Padding="4,2" FontSize="11" KeyDown="QuickTolInput_KeyDown" ToolTip="公差下偏差（对称公差请填负数，如 -0.5）"/>
+                <TextBlock Grid.Column="2" Text="上偏差" Foreground="#4E5866" FontSize="10.5" VerticalAlignment="Center" Margin="7,0,5,0"/>
+                <TextBox x:Name="QuickTolHighBox" Grid.Column="3" Padding="4,2" FontSize="11" KeyDown="QuickTolInput_KeyDown" LostFocus="QuickTolHigh_LostFocus"/>
+               </Grid>
+               <Grid x:Name="QuickIso286Row" Margin="0,0,0,5">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="孔轴配合" Foreground="#144D87" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" ToolTip="ISO 286-1/2（GB/T 1800）孔轴极限与配合"/>
+                <ComboBox x:Name="QuickIso286Combo" Grid.Column="1" Height="23" FontSize="11" IsEditable="True" Text="H7" VerticalContentAlignment="Center" ToolTip="输入或选择 ISO 286 代号（孔用大写 H7/G7/JS7/K7，轴用小写 h6/g6/f7/k6）">
+                 <ComboBoxItem Content="H7"/>
+                 <ComboBoxItem Content="H8"/>
+                 <ComboBoxItem Content="H6"/>
+                 <ComboBoxItem Content="G7"/>
+                 <ComboBoxItem Content="F7"/>
+                 <ComboBoxItem Content="JS7"/>
+                 <ComboBoxItem Content="K7"/>
+                 <ComboBoxItem Content="M7"/>
+                 <ComboBoxItem Content="P7"/>
+                 <ComboBoxItem Content="h6"/>
+                 <ComboBoxItem Content="g6"/>
+                 <ComboBoxItem Content="f7"/>
+                 <ComboBoxItem Content="e8"/>
+                 <ComboBoxItem Content="js6"/>
+                 <ComboBoxItem Content="k6"/>
+                 <ComboBoxItem Content="m6"/>
+                 <ComboBoxItem Content="n6"/>
+                 <ComboBoxItem Content="p6"/>
+                </ComboBox>
+                <Button Grid.Column="2" Content="套用" Click="QuickIso286Apply_Click" Style="{StaticResource PanelChipBtn}" Margin="4,0,0,0" Padding="7,2" ToolTip="按当前设计值自动查表写入 ISO 286 上下偏差"/>
+                <Button Grid.Column="3" Content="标准表…" Click="ToleranceTable_Click" Style="{StaticResource PanelChipBtn}" Margin="3,0,0,0" Padding="6,2" ToolTip="打开公差标准管理（ISO 2768-1/2 · ISO 286 孔轴 · ISO 965 螺纹）"/>
+               </Grid>
+               <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <TextBlock Text="补偿值" Foreground="#4E5866" FontSize="10.5" VerticalAlignment="Center"/>
+                <TextBox x:Name="QuickOffsetBox" Grid.Column="1" Padding="4,2" FontSize="11" Text="0" KeyDown="QuickTolInput_KeyDown" ToolTip="测量值偏移补偿（实测值 + 补偿值）"/>
+               </Grid>
+               <WrapPanel Margin="0,0,0,6">
+                <CheckBox x:Name="QuickTolEvalBox" Content="公差判定" FontSize="10.5" Margin="0,0,10,0"/>
+                <CheckBox x:Name="QuickTolEvalLowBox" Content="限下限" FontSize="10.5" Margin="0,0,10,0"/>
+                <CheckBox x:Name="QuickTolEvalHighBox" Content="限上限" FontSize="10.5"/>
+               </WrapPanel>
+              </StackPanel>
+              <TextBlock x:Name="QuickTolRefNote" Text="此项目为辅助参考要素，仅可修改名称。" Visibility="Collapsed" Foreground="#607080" FontSize="10.5" Margin="0,0,0,5"/>
+              <DockPanel LastChildFill="True">
+               <Button Content="应用 (Enter)" Click="QuickTolApply_Click" Style="{StaticResource PrimaryButton}" Margin="6,0,0,0" Padding="12,3" FontSize="11" DockPanel.Dock="Right"/>
+               <TextBlock x:Name="QuickTolFeedbackText" Text="" Foreground="#14704E" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+              </DockPanel>
+             </StackPanel>
+            </Border>
+
+            <!-- Card 3: Collapsible Edge Extraction Parameters (instrument layout spec style: collapsed by default, 1-click expand) -->
+            <Border x:Name="EdgeQuickBar" Visibility="Collapsed" Style="{StaticResource ParamCard}" Padding="7,5">
+             <Expander x:Name="EdgeParamsExpander" IsExpanded="False" BorderThickness="0" Padding="0">
+              <Expander.Header>
+               <StackPanel Orientation="Vertical" Margin="2,0">
+                <TextBlock Text="边缘抽取参数" FontSize="11" FontWeight="SemiBold" Foreground="#1E4B7A"/>
+                <TextBlock x:Name="EdgeSummaryText" Text="" FontSize="10" Foreground="#5A6675" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+               </StackPanel>
+              </Expander.Header>
+              <StackPanel Margin="0,6,0,2">
+               <TextBlock Text="边缘极性与扫描方向" FontSize="10.5" Foreground="#5A6675" Margin="0,0,0,3"/>
+               <WrapPanel Margin="0,0,0,4">
+                <Button x:Name="EdgePolPosBtn" Content="暗→明" Tag="positive" Click="EdgeQuickPolarity_Click" Style="{StaticResource PanelChipBtn}"/>
+                <Button x:Name="EdgePolNegBtn" Content="明→暗" Tag="negative" Click="EdgeQuickPolarity_Click" Style="{StaticResource PanelChipBtn}"/>
+                <Button x:Name="EdgePolAllBtn" Content="任意" Tag="all" Click="EdgeQuickPolarity_Click" Style="{StaticResource PanelChipBtn}"/>
+                <Button x:Name="EdgeFlipDirBtn" Content="⇄ 反转扫描" Click="EdgeQuickFlip_Click" Style="{StaticResource PanelChipBtn}" ToolTip="反转粉色扫描方向箭头"/>
+               </WrapPanel>
+               <TextBlock Text="检测位置（多边优先）" FontSize="10.5" Foreground="#5A6675" Margin="0,2,0,3"/>
+               <WrapPanel Margin="0,0,0,4">
+                <Button x:Name="EdgeSelNearestBtn" Content="基准附近" Tag="nearest" Click="EdgeQuickSelect_Click" Style="{StaticResource PanelChipBtn}"/>
+                <Button x:Name="EdgeSelFirstBtn" Content="首边缘" Tag="first" Click="EdgeQuickSelect_Click" Style="{StaticResource PanelChipBtn}"/>
+                <Button x:Name="EdgeSelLastBtn" Content="末边缘" Tag="last" Click="EdgeQuickSelect_Click" Style="{StaticResource PanelChipBtn}"/>
+                <Button x:Name="EdgeSelStrongBtn" Content="最强" Tag="strongest" Click="EdgeQuickSelect_Click" Style="{StaticResource PanelChipBtn}"/>
+                <Button x:Name="EdgeSelAllBtn" Content="全部" Tag="all" Click="EdgeQuickSelect_Click" Style="{StaticResource PanelChipBtn}"/>
+               </WrapPanel>
+               <TextBlock Text="检测灵敏度" FontSize="10.5" Foreground="#5A6675" Margin="0,2,0,3"/>
+               <WrapPanel Margin="0,0,0,4">
+                <Button x:Name="EdgeSensHighBtn" Content="高(弱边)" Tag="high" Click="EdgeQuickSensitivity_Click" Style="{StaticResource PanelChipBtn}" ToolTip="降低边缘阈值与平滑度，抓取弱对比度暗边"/>
+                <Button x:Name="EdgeSensStdBtn" Content="标准" Tag="standard" Click="EdgeQuickSensitivity_Click" Style="{StaticResource PanelChipBtn}" ToolTip="标准背光/清晰轮廓检测条件"/>
+                <Button x:Name="EdgeSensLowBtn" Content="低(抗反光)" Tag="low" Click="EdgeQuickSensitivity_Click" Style="{StaticResource PanelChipBtn}" ToolTip="提高梯度门槛与平滑度，过滤表面反光和划痕"/>
+               </WrapPanel>
+               <TextBlock Text="抗噪与异常点剔除" FontSize="10.5" Foreground="#5A6675" Margin="0,2,0,3"/>
+               <WrapPanel x:Name="EdgeNoiseRow" Margin="0,0,0,4">
+                <Button x:Name="EdgeNoiseStdBtn" Content="标准" Tag="standard" Click="EdgeQuickNoise_Click" Style="{StaticResource PanelChipBtn}" ToolTip="RANSAC 标准稳健拟合"/>
+                <Button x:Name="EdgeNoiseStrongBtn" Content="强抗毛刺" Tag="strong" Click="EdgeQuickNoise_Click" Style="{StaticResource PanelChipBtn}" ToolTip="Tukey 强抗毛刺拟合并剔除离群毛刺点"/>
+                <Button x:Name="EdgeNoiseSmoothBtn" Content="光滑加权" Tag="smooth" Click="EdgeQuickNoise_Click" Style="{StaticResource PanelChipBtn}" ToolTip="Huber 平滑加权拟合（适合无毛刺的光滑轮廓）"/>
+               </WrapPanel>
+               <Grid Margin="0,2,0,5">
+                <Grid.ColumnDefinitions>
+                 <ColumnDefinition Width="Auto"/>
+                 <ColumnDefinition Width="*"/>
+                 <ColumnDefinition Width="Auto"/>
+                 <ColumnDefinition Width="*"/>
+                 <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="扫描半宽" FontSize="10.5" Foreground="#5A6675" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                <TextBox x:Name="QuickWidthBox" Grid.Column="1" Padding="4,2" FontSize="11" KeyDown="EdgeQuickParam_KeyDown" ToolTip="边缘搜索半宽 (2～200 px)"/>
+                <TextBlock Grid.Column="2" Text="边缘强度" FontSize="10.5" Foreground="#5A6675" VerticalAlignment="Center" Margin="6,0,4,0"/>
+                <TextBox x:Name="QuickThresholdBox" Grid.Column="3" Padding="4,2" FontSize="11" KeyDown="EdgeQuickParam_KeyDown" ToolTip="亚像素边缘梯度阈值 (> 0)"/>
+                <Button Grid.Column="4" Content="应用" Click="EdgeQuickParamsApply_Click" Style="{StaticResource PanelChipBtn}" Margin="5,0,0,0" Padding="8,2"/>
+               </Grid>
+               <TextBlock Text="诊断与局部屏蔽" FontSize="10.5" Foreground="#5A6675" Margin="0,2,0,3"/>
+               <WrapPanel>
+                <ToggleButton x:Name="EdgeProfileToggle" Content="边缘强度图" Style="{StaticResource PanelChipToggle}" ToolTip="显示实时边缘强度曲线图" Checked="EdgeProfileToggle_Changed" Unchecked="EdgeProfileToggle_Changed"/>
+                <Button x:Name="EdgeMaskBtn" Content="+ 屏蔽区" Click="AddMask_Click" Style="{StaticResource PanelChipBtn}" ToolTip="框选局部屏蔽区（避开毛刺/缺口）"/>
+                <Button x:Name="EdgeClearMaskBtn" Content="清除屏蔽" Visibility="Collapsed" Click="ClearMasks_Click" Style="{StaticResource PanelChipBtn}" Foreground="#C42B2B"/>
+                <Button x:Name="EdgePolarBtn" Content="极坐标图" Visibility="Collapsed" Click="RoundnessPolar_Click" Style="{StaticResource PanelChipBtn}" Foreground="#17599E"/>
+                <Button x:Name="EdgeQuickTolBtn" Content="公差与命名" Visibility="Collapsed" Click="QuickTolToggle_Click" Style="{StaticResource PanelChipBtn}" Foreground="#9A6700"/>
+               </WrapPanel>
+              </StackPanel>
+             </Expander>
+            </Border>
+
+            <!-- Live Edge Strength Profile Chart -->
+            <Grid x:Name="EdgeProfilePanel" Visibility="Collapsed" Margin="0,0,0,6">
+             <controls:EdgeProfileChart x:Name="EdgeProfileView"/>
+             <Button Content="×" Click="CloseEdgeProfile_Click" Background="#44000000" Foreground="#E2E8F0" BorderThickness="0" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,2,4,0" Padding="5,0" FontSize="12" ToolTip="关闭边缘强度曲线图"/>
+            </Grid>
+           </StackPanel>
+          </ScrollViewer>
+         </DockPanel>
+        </Border>
+
+        <!-- Layer 3: Dedicated Location Template Inspector View (shown when clicking 「定位模板」 on canvas or Template Info Card) -->
+        <Border x:Name="SelectedTemplatePane" Visibility="Collapsed" Background="#F4F6F9" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="0,0,0,1">
+         <DockPanel LastChildFill="True">
+          <Border DockPanel.Dock="Top" Background="#E4F0FB" BorderBrush="#9EC4E8" BorderThickness="0,0,0,1" Padding="8,6">
+           <Grid>
+            <Grid.ColumnDefinitions>
+             <ColumnDefinition Width="*"/>
+             <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,6,0" VerticalAlignment="Center">
+             <TextBlock x:Name="SelectedTemplatePaneTitle" Text="定位模板" FontSize="12.5" FontWeight="Bold" Foreground="#13457A" TextTrimming="CharacterEllipsis"/>
+             <TextBlock x:Name="SelectedTemplatePaneSubtitle" Text="尚未建立定位模板" FontSize="10.8" Foreground="#2E5F91" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <Button Grid.Column="1" Content="← 返回工具" Click="CloseSelectedPane_Click" Style="{StaticResource PanelChipBtn}" Margin="0" Padding="7,4" VerticalAlignment="Center"/>
+           </Grid>
+          </Border>
+
+          <Border DockPanel.Dock="Bottom" Background="#E7EBF0" BorderBrush="#C4CCD6" BorderThickness="0,1,0,0" Padding="6,5">
+           <Grid>
+            <Grid.ColumnDefinitions>
+             <ColumnDefinition Width="*"/>
+             <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+             <Button x:Name="TplPaneRedrawBtn" Content="框选重画" Click="RedrawTemplate_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,2" Padding="6,3"/>
+             <Button x:Name="TplPaneSearchBtn" Content="执行图样搜索" Click="RunPatternSearch_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,2" Padding="6,3" Foreground="#137333" ToolTip="在当前主画布图像上执行图样搜索定位"/>
+             <Button x:Name="TplPaneVerifyBtn" Content="换图验证…" Click="VerifyTemplateImage_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,2" Padding="6,3" Foreground="#1E5EA6" ToolTip="载入待测样图在主工作台验证定位与测量贴合（保留原参考图）"/>
+             <Button Content="导入 DXF…" Click="TemplateImportDxf_Click" Style="{StaticResource PanelChipBtn}" Margin="0,0,4,2" Padding="6,3"/>
+             <Button x:Name="TplPaneClearBtn" Content="清除" Click="ClearTemplate_Click" Style="{StaticResource PanelChipBtn}" Foreground="#C42B2B" Margin="0,0,0,2" Padding="6,3"/>
+            </WrapPanel>
+            <Button Grid.Column="1" Content="参数设置…" Click="TemplateSettings_Click" Style="{StaticResource PrimaryButton}" Padding="10,4" FontSize="11.2" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Center"/>
+           </Grid>
+          </Border>
+
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="7,7,7,4">
+           <StackPanel>
+            <!-- Large Template Visual Preview -->
+            <Border Background="#0E141D" BorderBrush="#8BA5C2" BorderThickness="1" CornerRadius="2" Height="152" Margin="0,0,0,7" Cursor="Hand" MouseLeftButtonDown="TemplateDetailPreview_MouseDown" ToolTip="双击打开定位模板注册与搜索参数设置">
+             <controls:TemplatePreviewCanvas x:Name="TemplateDetailPreview" CompactMode="False" ShowCrosshair="True"/>
+            </Border>
+
+            <!-- Structured Template Properties Card -->
+            <Border Style="{StaticResource ParamCard}">
+             <StackPanel>
+              <TextBlock Text="模板特征与搜索参数" FontSize="11" FontWeight="SemiBold" Foreground="#1E4B7A" Margin="0,0,0,5"/>
+              <Grid>
+               <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="74"/>
+                <ColumnDefinition Width="*"/>
+               </Grid.ColumnDefinitions>
+               <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+               </Grid.RowDefinitions>
+               <TextBlock Grid.Row="0" Grid.Column="0" Text="模板来源" FontSize="10.5" Foreground="#5A6675" Margin="0,2"/>
+               <TextBlock x:Name="TplValSource" Grid.Row="0" Grid.Column="1" Text="—" FontSize="10.5" Foreground="#1E293B" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2"/>
+               <TextBlock Grid.Row="1" Grid.Column="0" Text="特征轮廓" FontSize="10.5" Foreground="#5A6675" Margin="0,2"/>
+               <TextBlock x:Name="TplValContours" Grid.Row="1" Grid.Column="1" Text="—" FontSize="10.5" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,2"/>
+               <TextBlock Grid.Row="2" Grid.Column="0" Text="角度 / 缩放" FontSize="10.5" Foreground="#5A6675" Margin="0,2"/>
+               <TextBlock x:Name="TplValAngleScale" Grid.Row="2" Grid.Column="1" Text="—" FontSize="10.5" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,2"/>
+               <TextBlock Grid.Row="3" Grid.Column="0" Text="查找阈值" FontSize="10.5" Foreground="#5A6675" Margin="0,2"/>
+               <TextBlock x:Name="TplValSearch" Grid.Row="3" Grid.Column="1" Text="—" FontSize="10.5" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,2"/>
+               <TextBlock Grid.Row="4" Grid.Column="0" Text="局部屏蔽区" FontSize="10.5" Foreground="#5A6675" Margin="0,2"/>
+               <TextBlock x:Name="TplValMasks" Grid.Row="4" Grid.Column="1" Text="0 个" FontSize="10.5" Foreground="#1E293B" Margin="0,2"/>
+               <TextBlock Grid.Row="5" Grid.Column="0" Text="最近匹配" FontSize="10.5" Foreground="#5A6675" Margin="0,2"/>
+               <TextBlock x:Name="TplValLastMatch" Grid.Row="5" Grid.Column="1" Text="尚未定位" FontSize="10.5" Foreground="#475569" TextWrapping="Wrap" Margin="0,2"/>
+              </Grid>
+             </StackPanel>
+            </Border>
+
+            <!-- Attached CAD/DXF Card (visible when CAD overlay is enabled) -->
+            <Border x:Name="SelectedTemplateCadCard" Visibility="Collapsed" Style="{StaticResource ParamCard}">
+             <StackPanel>
+              <DockPanel LastChildFill="False" Margin="0,0,0,4">
+               <TextBlock Text="CAD (DXF) 图纸叠加" FontSize="11" FontWeight="SemiBold" Foreground="#0E4D7A" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+               <Button Content="图层与对齐…" Click="CadImport_Click" Style="{StaticResource PanelChipBtn}" Padding="6,1" Margin="0" FontSize="10" DockPanel.Dock="Right"/>
+              </DockPanel>
+              <TextBlock x:Name="TplCadValFile" Text="" FontSize="10.5" FontWeight="SemiBold" Foreground="#1E293B" TextTrimming="CharacterEllipsis" Margin="0,0,0,2"/>
+              <TextBlock x:Name="TplCadValLayers" Text="" FontSize="10" Foreground="#5A6675" TextWrapping="Wrap" Margin="0,0,0,5"/>
+              <CheckBox x:Name="SelectedTemplateShowCadCheck" Content="在主画面叠加显示青色 DXF 线框" IsChecked="True" Click="TemplateShowCadCheck_Click" FontSize="10.5" Foreground="#1E293B"/>
+             </StackPanel>
+            </Border>
+           </StackPanel>
+          </ScrollViewer>
+         </DockPanel>
+        </Border>
+       </Grid>
+      </DockPanel>
+
+      <!-- === C2: CONTINUOUS MEASUREMENT PANEL (1-to-1 instrument layout spec, 6-10, 6-13 OLED Result List!) === -->
+      <DockPanel x:Name="ProductionAreaHost" Visibility="Collapsed" LastChildFill="True">
+       <Border DockPanel.Dock="Top" Background="{DynamicResource InputBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="0,0,0,1">
+        <Grid>
+         <Grid.ColumnDefinitions><ColumnDefinition Width="74"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+         <Grid.RowDefinitions>
+          <RowDefinition Height="23"/>
+          <RowDefinition Height="23"/>
+          <RowDefinition Height="23"/>
+         </Grid.RowDefinitions>
+         <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource BorderBrushLight}" BorderThickness="0,0,1,1" Padding="6,0"><TextBlock x:Name="LotLabel" Text="批号" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/></Border>
+         <Border Grid.Row="0" Grid.Column="1" BorderBrush="{DynamicResource BorderBrushLight}" BorderThickness="0,0,0,1">
+          <TextBox x:Name="LotNumberBox" BorderThickness="0" Background="Transparent" Margin="0" Padding="5,0" FontSize="11" VerticalContentAlignment="Center"/>
+         </Border>
+         <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource BorderBrushLight}" BorderThickness="0,0,1,1" Padding="6,0"><TextBlock x:Name="SerialLabel" Text="串行计数器" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/></Border>
+         <Border Grid.Row="1" Grid.Column="1" BorderBrush="{DynamicResource BorderBrushLight}" BorderThickness="0,0,0,1">
+          <TextBox x:Name="SerialCounterBox" Text="0001" BorderThickness="0" Background="Transparent" Margin="0" Padding="5,0" FontSize="11" FontFamily="Consolas, Microsoft YaHei UI" VerticalContentAlignment="Center"/>
+         </Border>
+         <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource BorderBrushLight}" BorderThickness="0,0,1,0" Padding="6,0"><TextBlock x:Name="OperatorLabel" Text="担当者" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/></Border>
+         <Border Grid.Row="2" Grid.Column="1">
+          <TextBox x:Name="OperatorBox" BorderThickness="0" Background="Transparent" Margin="0" Padding="5,0" FontSize="11" VerticalContentAlignment="Center"/>
+         </Border>
+        </Grid>
+       </Border>
+
+       <!-- instrument layout spec View Mode Switcher (Multi-Workpiece / Integration Plan) -->
+       <Border x:Name="ViewModeBar" DockPanel.Dock="Top" Visibility="Collapsed" Background="#DCE8F7" BorderBrush="#8BB2DC" BorderThickness="0,0,0,1" Padding="6,4">
+        <Grid>
+         <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="64"/>
+          <ColumnDefinition Width="*"/>
+         </Grid.ColumnDefinitions>
+         <TextBlock Text="显示模式" FontSize="11" FontWeight="SemiBold" Foreground="#174D8A" VerticalAlignment="Center"/>
+         <ComboBox x:Name="ViewModeCombo" Grid.Column="1" Height="23" Padding="5,1" FontSize="11" SelectionChanged="ViewModeCombo_SelectionChanged"/>
+        </Grid>
+       </Border>
+
+       <!-- Bottom Option Bar directly below OLED list (1-to-1 instrument layout spec: ONLY the 2 checkboxes!) -->
+       <Border DockPanel.Dock="Bottom" Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="0,1,0,0" Padding="7,5">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <CheckBox x:Name="EnlargedResultBox" Content="结果放大显示" IsChecked="True" FontSize="10.5" Margin="0,0,14,0" Checked="EnlargedResult_Changed" Unchecked="EnlargedResult_Changed"/>
+         <CheckBox x:Name="SortByErrorBox" Content="按误差从大到小的顺序显示" IsChecked="False" FontSize="10.5" Checked="SortByError_Changed" Unchecked="SortByError_Changed"/>
+        </StackPanel>
+       </Border>
+
+       <!-- Dark OLED Result List (instrument layout spec Signature High-Density Readout) -->
+       <Grid Background="#0E1115">
+        <ListBox x:Name="OledResultList" Background="#0E1115" BorderThickness="0" ItemContainerStyle="{StaticResource OledListItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OledResultList_SelectionChanged" MouseDoubleClick="OledResultList_DoubleClick">
+         <ListBox.ItemTemplate>
+          <DataTemplate>
+           <Grid Margin="4,2.5,4,2.5">
+            <Grid.ColumnDefinitions>
+             <ColumnDefinition Width="22"/>
+             <ColumnDefinition Width="*"/>
+             <ColumnDefinition Width="52"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="{Binding Index}" Foreground="#C4CCD6" FontSize="11.5" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Grid Grid.Column="1" Margin="4,0,6,0">
+             <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+             </Grid.RowDefinitions>
+             <Grid Grid.Row="0">
+              <Grid.ColumnDefinitions>
+               <ColumnDefinition Width="*"/>
+               <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{Binding TextBrush}" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,0,6,0"/>
+              <controls:ToleranceBar Grid.Column="1" Width="84" Height="9" VerticalAlignment="Center"
+                                     Visibility="{Binding ToleranceBarVisibility}"
+                                     HasLimits="{Binding HasLimits}" Value="{Binding RawValue}"
+                                     Nominal="{Binding Nominal}" LowerLimit="{Binding LowerLimit}"
+                                     UpperLimit="{Binding UpperLimit}" WarningLowerLimit="{Binding WarningLowerLimit}"
+                                     WarningUpperLimit="{Binding WarningUpperLimit}" IsWarning="{Binding IsWarning}"
+                                     Verdict="{Binding Status}"/>
+             </Grid>
+             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,0">
+              <TextBlock Text="{Binding ValueText}" Foreground="{Binding TextBrush}" FontFamily="Consolas, Microsoft YaHei UI" FontSize="18" FontWeight="Bold"/>
+              <TextBlock Text="{Binding Unit}" Foreground="{Binding TextBrush}" FontSize="10.5" VerticalAlignment="Bottom" Margin="4,0,0,2" Opacity="0.88"/>
+             </StackPanel>
+            </Grid>
+            <Border Grid.Column="2" Background="{Binding BadgeBg}" BorderBrush="{Binding BadgeBorder}" BorderThickness="1" CornerRadius="1" MinHeight="34">
+             <TextBlock Text="{Binding BadgeText}" Foreground="{Binding BadgeFg}" FontSize="13.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+           </Grid>
+          </DataTemplate>
+         </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel x:Name="ProductionStandbyPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20" IsHitTestVisible="False">
+         <TextBlock x:Name="ProductionStandbyTitle" Text="连续测量待机" FontSize="15" FontWeight="SemiBold" Foreground="#C8D2DE" HorizontalAlignment="Center"/>
+         <TextBlock x:Name="ProductionStandbyHint" Text="① 选择测量设定数据&#10;② 放置工件确认实时画面&#10;③ 点击下方「执行测量」或按 F5" FontSize="11.5" Foreground="#8895A5" TextAlignment="Center" LineHeight="22" Margin="0,10,0,0"/>
+        </StackPanel>
+       </Grid>
+      </DockPanel>
+     </Grid>
+      </DockPanel>
+
+      <!-- instrument layout spec: Orange-Header "调整照明·曝光" Full Right-Console Overlay -->
+      <controls:DetailIlluminationPane x:Name="ImDetailLightPane" Visibility="Collapsed"/>
+     </Grid>
+    </DockPanel>
+   </Border>
+  </Grid>
+
+  <!-- 2. Compact Bottom Instrument Status Bar -->
+  <Border Grid.Row="1" Background="{DynamicResource ToolbarBg}" BorderBrush="{DynamicResource BorderBrushStd}" BorderThickness="0,1,0,0" Padding="8,0">
+   <DockPanel LastChildFill="False">
+    <TextBlock x:Name="DrawHint" Text="就绪" FontSize="10.5" Foreground="{DynamicResource TextPrimary}" DockPanel.Dock="Left" TextTrimming="CharacterEllipsis" MaxWidth="320"/>
+    <Border Width="1" Background="{DynamicResource BorderBrushStd}" Margin="8,4" DockPanel.Dock="Left"/>
+    <TextBlock x:Name="StatusText" Text="就绪" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" DockPanel.Dock="Left" TextTrimming="CharacterEllipsis" MaxWidth="320"/>
+    <Button x:Name="CommIndicatorButton" Click="CommConfig_Click" DockPanel.Dock="Right" Background="Transparent" BorderThickness="0" Padding="5,1" Margin="2,0,0,0" Cursor="Hand" ToolTip="工业通信服务（TCP / Modbus-TCP / HTTP API）">
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <Ellipse x:Name="CommIndicatorDot" Width="7" Height="7" Fill="#94A3B8" Margin="0,0,4,0"/>
+      <TextBlock x:Name="CommIndicatorLabel" Text="COMM OFF" FontFamily="Consolas, Segoe UI" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
+     </StackPanel>
+    </Button>
+    <Border Width="1" Background="{DynamicResource BorderBrushStd}" Margin="6,4" DockPanel.Dock="Right"/>
+    <TextBlock x:Name="CountsText" Text="合格 0  其他 0" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" DockPanel.Dock="Right" VerticalAlignment="Center" Visibility="Collapsed"/>
+    <Border x:Name="CountsSep" Width="1" Background="{DynamicResource BorderBrushStd}" Margin="6,4" DockPanel.Dock="Right" Visibility="Collapsed"/>
+    <TextBlock x:Name="ProgramPathText" Text="程序尚未保存" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" DockPanel.Dock="Right" TextTrimming="CharacterEllipsis" MaxWidth="250"/>
+    <Border Width="1" Background="{DynamicResource BorderBrushStd}" Margin="8,4" DockPanel.Dock="Right"/>
+    <TextBlock x:Name="PixelProbeText" Text="X —  Y —" FontFamily="Consolas, Microsoft YaHei UI" FontSize="10.5" Foreground="{DynamicResource Accent}" DockPanel.Dock="Right"/>
+    <Border Width="1" Background="{DynamicResource BorderBrushStd}" Margin="8,4" DockPanel.Dock="Right"/>
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+     <TextBlock x:Name="ImageTitle" Text="未载入图像" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" MaxWidth="200" TextTrimming="CharacterEllipsis"/>
+     <TextBlock Text=" · " FontSize="10.5" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="ImageSizeText" Text="—" FontSize="10.5" Foreground="{DynamicResource TextSecondary}"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+ </Grid>
+</Window>
